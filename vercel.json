@@ -2,5 +2,17 @@
   "framework": "vite",
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/installation", "destination": "/installation/index.html" },
+    { "source": "/documentation", "destination": "/documentation/index.html" },
+    { "source": "/pricing", "destination": "/pricing/index.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/access", "destination": "/access/index.html" },
+    { "source": "/activate", "destination": "/activate/index.html" },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/login", "destination": "/admin/login/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }

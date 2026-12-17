@@ -1,14 +1,13 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { useSeo } from "./seo";
 
-export function useDocumentTitle(title: string) {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = title;
-    return () => {
-      document.title = previous;
-    };
-  }, [title]);
+/**
+ * Existing page call sites use this hook.
+ * Metadata is resolved centrally from the current route by useSeo.
+ */
+export function useDocumentTitle(_title: string) {
+  useSeo();
 }
 
 export function ScrollManager() {
