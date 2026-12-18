@@ -1,33 +1,43 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { KeyRound, Rocket, Timer, Unlock } from "lucide-react";
-import { TRIAL_FLOW } from "../../lib/data";
+import {
+  CheckCircle2,
+  CreditCard,
+  ListChecks,
+  MonitorSmartphone,
+  Rocket,
+  UserRound,
+} from "lucide-react";
+import { ACCOUNT_FLOW } from "../../lib/data";
 import { SectionHeading } from "../ui/SectionHeading";
 import { usePrefersReducedMotion } from "../../lib/hooks";
 import { cn } from "../../lib/cn";
 
-type NodeKind = "rocket" | "trial" | "use" | "end" | "pass" | "done";
+type NodeKind = "install" | "account" | "plan" | "pay" | "active" | "devices";
 
 const MILESTONES_LABEL: Record<string, NodeKind> = {
-  Install: "rocket",
-  "Run iCode AI": "rocket",
-  "3-Week Trial": "trial",
-  "Use iCode AI": "use",
-  "Trial Ends": "end",
-  "Enter Admin Passcode": "pass",
-  "Continue using iCode AI": "done",
+  "Install iCode Desktop": "install",
+  "Create your account": "account",
+  "Choose a plan": "plan",
+  "Pay in the app": "pay",
+  "Get activated": "active",
+  "Use on another device": "devices",
 };
 
 function NodeIcon({ kind }: { kind: NodeKind }) {
   switch (kind) {
-    case "rocket":
+    case "install":
       return <Rocket className="size-4" aria-hidden />;
-    case "trial":
-      return <Timer className="size-4" aria-hidden />;
-    case "pass":
-      return <KeyRound className="size-4" aria-hidden />;
-    case "done":
-      return <Unlock className="size-4" aria-hidden />;
+    case "account":
+      return <UserRound className="size-4" aria-hidden />;
+    case "plan":
+      return <ListChecks className="size-4" aria-hidden />;
+    case "pay":
+      return <CreditCard className="size-4" aria-hidden />;
+    case "active":
+      return <CheckCircle2 className="size-4" aria-hidden />;
+    case "devices":
+      return <MonitorSmartphone className="size-4" aria-hidden />;
     default:
       return null;
   }
@@ -43,7 +53,7 @@ export function TrialFlow() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    const next = Math.min(TRIAL_FLOW.length - 1, Math.floor(v * TRIAL_FLOW.length));
+    const next = Math.min(ACCOUNT_FLOW.length - 1, Math.floor(v * ACCOUNT_FLOW.length));
     setActive(next);
   });
 
@@ -52,8 +62,8 @@ export function TrialFlow() {
       <div className="shell">
         <SectionHeading
           eyebrow="Launch experience"
-          title="From first install to continued access"
-          description="A clear, honest journey. New users start with a free trial — and when it ends, one access passcode keeps them going."
+          title="From install to access — all inside the app"
+          description="No website activation and no manual passcode. Create an account, choose a plan, pay in the desktop app, and iCode unlocks automatically."
         />
 
         <div ref={trackRef} className="relative mx-auto max-w-2xl">
@@ -70,11 +80,11 @@ export function TrialFlow() {
           )}
 
           <ol className="flex flex-col gap-3">
-            {TRIAL_FLOW.map((node, i) => {
-              const kind: NodeKind = MILESTONES_LABEL[node.label] ?? "use";
+            {ACCOUNT_FLOW.map((node, i) => {
+              const kind: NodeKind = MILESTONES_LABEL[node.label] ?? "active";
               const isActive = active >= i;
-              const isEnd = node.label === "Trial Ends";
-              const isFinal = node.label === "Continue using iCode AI";
+              const isPay = node.label === "Pay in the app";
+              const isFinal = node.label === "Use on another device";
               return (
                 <motion.li
                   key={node.label}
@@ -87,7 +97,7 @@ export function TrialFlow() {
                   <span
                     className={cn(
                       "relative z-10 grid size-11 shrink-0 place-items-center rounded-full border transition-all duration-500",
-                      isEnd
+                      isPay
                         ? "border-amber-400/50 bg-amber-400/10 text-amber-300"
                         : isFinal
                           ? "border-accent-500 bg-accent-500/15 text-accent-300 shadow-[0_0_24px_-6px_rgba(61,216,186,0.8)]"

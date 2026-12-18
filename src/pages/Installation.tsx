@@ -65,8 +65,8 @@ const FAQS = [
     a: "No. Node.js is the only prerequisite. iCode AI has no daemons, installers, or background services.",
   },
   {
-    q: "The command works, but I see a trial notice.",
-    a: "New installations start with a 3-week trial. It is measured on the PC where iCode AI runs, so reinstalling does not reset it.",
+    q: "The command works, but I see an access notice.",
+    a: "Use iCode Desktop v0.2.0 or later: sign up, choose a plan and activate in the app. Older CLI installs may still show the legacy passcode prompt.",
   },
 ];
 
@@ -91,8 +91,8 @@ export function Installation() {
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              One prerequisite, one command, one launch. Here is the complete,
-              step-by-step walkthrough. For setup and passcode details, see the{" "}
+              Download the native desktop app for the full account and plan flow, or
+              install the CLI below. For account and activation details, see the{" "}
               <Link to="/documentation" className="text-accent-400 hover:underline">
                 iCode AI documentation
               </Link>

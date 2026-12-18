@@ -1,13 +1,9 @@
-import { motion } from "framer-motion";
-import { CircleDot, Info, ShieldCheck } from "lucide-react";
+import { Check, CircleDot, Info, MonitorSmartphone, ShieldCheck } from "lucide-react";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Reveal } from "../animations/Reveal";
-import { usePrefersReducedMotion } from "../../lib/hooks";
-import { TRIAL_DURATION } from "../../lib/data";
+import { PLANS } from "../../lib/data";
 
 export function TrialAccess() {
-  const reduced = usePrefersReducedMotion();
-
   return (
     <section id="trial" className="relative scroll-mt-24 py-24 sm:py-32">
       <div className="shell">
@@ -15,13 +11,12 @@ export function TrialAccess() {
           <div>
             <SectionHeading
               align="left"
-              eyebrow="The trial model"
-              title="Start with a free three-week trial"
+              eyebrow="Account activation"
+              title="One account, every device"
               description={
                 <>
-                  New iCode AI installations begin with a{" "}
-                  <span className="font-semibold text-accent-400">{TRIAL_DURATION}</span>.
-                  When it ends, iCode AI shows an access page that asks for a passcode.
+                  New users can choose a <span className="font-semibold text-accent-400">free 3-week trial</span>{" "}
+                  inside iCode Desktop. Paid plans unlock the same way.
                 </>
               }
             />
@@ -32,8 +27,8 @@ export function TrialAccess() {
                   <ShieldCheck className="size-4.5" aria-hidden />
                 </span>
                 <p className="text-sm leading-relaxed text-dim">
-                  The passcode is issued by your administrator after the required
-                  payment process. Frontend pages never contain or reveal passcodes.
+                  Sign up and sign in inside the desktop app. The website never issues
+                  passcodes, collects card details, or activates an installation.
                 </p>
               </div>
               <div className="glass flex items-start gap-4 rounded-xl p-4">
@@ -41,9 +36,8 @@ export function TrialAccess() {
                   <Info className="size-4.5" aria-hidden />
                 </span>
                 <p className="text-sm leading-relaxed text-dim">
-                  If iCode AI was already started on this PC before, your trial already
-                  granted its access there. This is an honest trial on the actual
-                  machine iCode AI runs on.
+                  Your entitlement follows your account. Sign in on another machine and
+                  iCode activates there too — each device is registered to your account.
                 </p>
               </div>
             </div>
@@ -62,35 +56,30 @@ export function TrialAccess() {
               <div className="glass-strong soft-shadow rounded-2xl p-7 sm:p-9">
                 <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-faint">
                   <CircleDot className="size-3.5 text-accent-400" aria-hidden />
-                  iCode AI — ACCESS
+                  iCode Desktop — ACCOUNT
                 </p>
 
                 <h3 className="mt-5 text-xl font-semibold tracking-tight text-fg">
-                  Your iCode AI trial has ended.
+                  Choose how you want to use iCode
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-dim">
-                  Enter your access passcode to continue.
+                  Plans are selected after you create your account in the app.
                 </p>
 
-                <div
-                  className="mt-7 flex gap-3"
-                  aria-label="Demo passcode input"
-                  aria-hidden
-                >
-                  {Array.from({ length: 8 }).map((_, i) => (
-                    <motion.span
-                      key={i}
-                      initial={reduced ? false : { opacity: 0, scale: 0.6 }}
-                      whileInView={reduced ? undefined : { opacity: 1, scale: 1 }}
-                      viewport={{ once: true, amount: 0.5 }}
-                      transition={{ delay: 0.2 + i * 0.07 }}
-                      className="relative grid size-11 place-items-center rounded-lg border border-edge-strong bg-white/[0.03]"
+                <div className="mt-7 flex flex-col gap-2">
+                  {PLANS.map((plan) => (
+                    <div
+                      key={plan.id}
+                      className="flex items-center justify-between gap-4 rounded-xl border border-edge bg-white/[0.03] px-4 py-3"
                     >
-                      <span
-                        className="size-2.5 rounded-full bg-accent-400/90"
-                        style={{ animation: `pulse-soft 1.6s ease-in-out ${i * 0.08}s infinite` }}
-                      />
-                    </motion.span>
+                      <span className="flex items-center gap-2 text-sm text-fg">
+                        <Check className="size-4 text-accent-400" aria-hidden />
+                        {plan.name}
+                      </span>
+                      <span className="font-mono text-xs text-dim">
+                        {plan.price} · {plan.period}
+                      </span>
+                    </div>
                   ))}
                 </div>
 
@@ -100,10 +89,11 @@ export function TrialAccess() {
                     disabled
                     className="inline-flex h-11 cursor-not-allowed items-center justify-center rounded-xl bg-white/[0.06] px-7 text-sm font-semibold text-faint"
                   >
-                    Continue
+                    Continue in the app
                   </button>
-                  <p className="text-xs leading-relaxed text-faint">
-                    Need a passcode? Contact your iCode AI administrator.
+                  <p className="max-w-[11rem] text-xs leading-relaxed text-faint">
+                    <MonitorSmartphone className="mr-1 inline size-3.5 align-[-2px] text-accent-400/80" aria-hidden />
+                    Activation happens in iCode Desktop.
                   </p>
                 </div>
               </div>

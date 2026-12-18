@@ -342,11 +342,5 @@ export function daysUntil(value?: string): number {
   return Math.max(0, Math.ceil((d.getTime() - Date.now()) / (1000 * 60 * 60 * 24)));
 }
 
-export const PAYMENT_METHODS = [
-  { name: "MTN Mobile Money", code: "1787240", owner: "Paisible Valentin" },
-  { name: "BK Bank", code: "100269073874", owner: "Paisible Valentin Irabizi" },
-] as const;
-
-export const PAYMENT_FORM_URL = "https://forms.gle/48iUwJ2nCBU6uwQc8";
-export const PRICE = "1,000 RWF";
-export const TRIAL_WEEKS = "3-week";
+// Manual payment constants were removed with the old passcode/Google Form flow.
+// Signup, plans and payments now happen inside iCode Desktop.

@@ -18,9 +18,11 @@ import {
   type DownloadGroup,
   type LinuxKind,
   type PlatformId,
+  FALLBACK_ASSETS,
+  RELEASE_TAG,
   RELEASES_URL,
   classifyAssets,
-  fetchLatestRelease,
+  fetchDesktopRelease,
   formatBytes,
 } from "../../lib/download"
 import { cn } from "../../lib/cn"
@@ -134,7 +136,7 @@ function EmptyPlatform({ platform, href }: { platform: PlatformId; href: string 
     <div className="flex items-start gap-3 rounded-xl border border-edge bg-white/[0.02] p-4 text-sm leading-relaxed text-dim">
       <CircleAlert className="mt-0.5 size-4 shrink-0 text-accent-400" aria-hidden />
       <p>
-        The {label} installer is not in the latest release yet — it is still being published.{" "}
+        The {label} build is not in the latest release yet — it is still being published.{" "}
         <a
           href={href}
           target="_blank"
@@ -157,22 +159,18 @@ const ARCH_LABEL: Record<Arch, string> = {
 export function DownloadSection({ className }: { className?: string }) {
   const reduced = usePrefersReducedMotion()
   const [platform, setPlatform] = useState<PlatformId>("windows")
-  const [group, setGroup] = useState<DownloadGroup | null>(null)
-  const [version, setVersion] = useState<string>("")
+  const [group, setGroup] = useState<DownloadGroup>(() => classifyAssets(FALLBACK_ASSETS))
+  const [version, setVersion] = useState<string>(RELEASE_TAG)
   const [releaseUrl, setReleaseUrl] = useState<string>(RELEASES_URL)
-  const [failed, setFailed] = useState(false)
   const refs = useRef<Record<PlatformId, HTMLButtonElement | null>>(
     {} as Record<PlatformId, HTMLButtonElement | null>,
   )
 
   useEffect(() => {
     let alive = true
-    void fetchLatestRelease().then((release) => {
+    void fetchDesktopRelease().then((release) => {
       if (!alive) return
-      if (!release || release.assets.length === 0) {
-        setFailed(true)
-        return
-      }
+      if (!release || release.assets.length === 0) return
       setGroup(classifyAssets(release.assets))
       setVersion(release.tag_name)
       setReleaseUrl(release.html_url || RELEASES_URL)
@@ -222,8 +220,8 @@ export function DownloadSection({ className }: { className?: string }) {
           title="Download iCode Desktop"
           description={
             version
-              ? `Native installers for Windows, macOS, Linux and ChromeOS. Version ${version} — the engine and the free models router are built in.`
-              : "Native installers for Windows, macOS, Linux and ChromeOS — the engine and the free models router are built in."
+              ? `Native builds for Windows, macOS, Linux and ChromeOS. Version ${version} — Windows ships as portable zips; the engine and the free models router are built in.`
+              : "Native builds for Windows, macOS, Linux and ChromeOS — Windows ships as portable zips; the engine and the free models router are built in."
           }
         />
 
@@ -276,18 +274,29 @@ export function DownloadSection({ className }: { className?: string }) {
                 <>
                   {platform === "windows" && group.windows.length > 0 ? (
                     <div className="flex flex-col gap-3">
-                      {group.windows.map((file) => (
-                        <PlatformCard
-                          key={file.asset.name}
-                          asset={file.asset}
-                          note={`${ARCH_LABEL[file.arch]} · Windows 10 and 11${file.arch === "arm64" ? " on ARM" : ""} · User or system installer`}
-                        />
-                      ))}
-                      <p className="max-w-2xl text-sm leading-relaxed text-faint">
-                        Downloads are unsigned, so Windows may show SmartScreen. Click
-                        <span className="mx-1 rounded border border-edge bg-white/[0.04] px-1.5 py-0.5 font-mono text-xs text-dim">More info</span>
-                        then <span className="font-mono text-dim">Run anyway</span>.
-                      </p>
+                      {group.windows.map((file) => {
+                        const portable = file.asset.name.toLowerCase().endsWith(".zip")
+                        return (
+                          <PlatformCard
+                            key={file.asset.name}
+                            asset={file.asset}
+                            note={`${ARCH_LABEL[file.arch]} · Windows 10 and 11${file.arch === "arm64" ? " on ARM" : ""} · ${portable ? "Portable zip — extract and run iCode.exe" : "User or system installer"}`}
+                          />
+                        )
+                      })}
+                      {group.windows.some((file) => file.asset.name.toLowerCase().endsWith(".exe")) ? (
+                        <p className="max-w-2xl text-sm leading-relaxed text-faint">
+                          Downloads are unsigned, so Windows may show SmartScreen. Click
+                          <span className="mx-1 rounded border border-edge bg-white/[0.04] px-1.5 py-0.5 font-mono text-xs text-dim">More info</span>
+                          then <span className="font-mono text-dim">Run anyway</span>.
+                        </p>
+                      ) : null}
+                      {group.windows.every((file) => file.asset.name.toLowerCase().endsWith(".zip")) ? (
+                        <p className="max-w-2xl text-sm leading-relaxed text-faint">
+                          Windows builds are portable zips. Extract the folder and run{" "}
+                          <span className="font-mono text-dim">iCode.exe</span> — no installer is required.
+                        </p>
+                      ) : null}
                     </div>
                   ) : null}
 
@@ -445,35 +454,12 @@ export function DownloadSection({ className }: { className?: string }) {
                     <EmptyPlatform platform={platform} href={releaseUrl} />
                   ) : null}
                 </>
-              ) : failed ? (
-                <div className="flex items-start gap-3 rounded-xl border border-edge bg-white/[0.02] p-4 text-sm leading-relaxed text-dim">
-                  <CircleAlert className="mt-0.5 size-4 shrink-0 text-accent-400" aria-hidden />
-                  <p>
-                    We could not load the available installers right now.{" "}
-                    <a
-                      href={RELEASES_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-medium text-accent-400 transition-colors hover:text-accent-300"
-                    >
-                      Browse all installers on GitHub
-                    </a>
-                    .
-                  </p>
-                </div>
-              ) : (
-                <div className="flex h-40 flex-col items-center justify-center gap-3">
-                  <span className="size-5 animate-spin rounded-full border-2 border-accent-500/30 border-t-accent-400" aria-hidden />
-                  <span className="font-mono text-xs tracking-[0.25em] text-faint">CHECKING RELEASES</span>
-                </div>
-              )}
+              ) : null}
             </div>
 
-            {group || failed ? (
+            {group ? (
               <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-edge pt-5">
-                <p className="text-sm text-faint">
-                  {version ? `Latest release: ${version}` : "Latest release on GitHub"}
-                </p>
+                <p className="text-sm text-faint">Desktop release: {version}</p>
                 <a
                   href={releaseUrl}
                   target="_blank"

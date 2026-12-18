@@ -29,8 +29,9 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          iCode AI runs from the terminal and is installed with a single global npm
-          command. The only prerequisite is Node.js (which includes npm).
+          For the full account, plan and payment flow, download iCode Desktop v0.2.0 or
+          later and sign up in the app. The terminal CLI below remains available for
+          command-line use and needs Node.js (which includes npm).
         </p>
         <ol className="mt-4 flex flex-col gap-2">
           <li>1. Install Node.js and reopen your terminal.</li>
@@ -49,66 +50,63 @@ const SECTIONS: Section[] = [
   },
   {
     icon: Rocket,
-    id: "trial",
-    title: "How the trial works",
+    id: "plans",
+    title: "Plans",
     body: (
       <>
         <p>
-          Every new iCode AI installation starts with a <strong>3-week (21-day) trial</strong>.
-          The trial is tracked on the PC where iCode AI runs, not by a file iCode AI can
-          delete or a fresh install can erase.
+          iCode Desktop v0.2.0 or later lets you choose a plan after you create your
+          account. The free trial is <strong>3 weeks (21 days)</strong>, and it is selected
+          inside the app — it is no longer granted automatically at signup.
         </p>
         <ul className="mt-4 flex flex-col gap-2">
-          <li>
-            • Reinstalling iCode AI on the same PC keeps the same trial — it does not
-            reset.
-          </li>
-          <li>
-            • A different PC receives its own trial, so a genuine first-time install is
-            always able to try iCode AI.
-          </li>
-          <li>
-            • When the trial ends, iCode AI shows an access page inside the terminal.
-          </li>
+          <li>• Free trial — 3 weeks, no card required.</li>
+          <li>• Weekly — 500 RWF for 7 days.</li>
+          <li>• Monthly — 2,000 RWF for 30 days.</li>
         </ul>
+        <p className="mt-4">
+          Paid plans and the trial are activated by the same in-app account flow.
+        </p>
       </>
     ),
   },
   {
     icon: ShieldCheck,
-    id: "passcode",
-    title: "Access passcode",
+    id: "account",
+    title: "Account & activation",
     body: (
       <>
         <p>
-          When your trial ends, iCode AI asks for an <strong>access passcode</strong>.{" "}
-          Passcodes are issued by the iCode AI administrator after the required payment
-          process — they are never embedded in the product or on this website.
+          Sign up inside iCode Desktop with your <strong>name, email, phone and password</strong>.
+          A username is optional and there is no OTP step. Sign in with your email or
+          username on any device.
         </p>
         <p className="mt-4">
-          Enter the passcode when prompted and iCode AI continues running. If you do not
-          have one, contact your administrator.
+          Your entitlement is account-wide. Each machine is registered to the account, so
+          signing in on another device activates iCode there too. The website never
+          issues passcodes or activates an installation.
+        </p>
+        <p className="mt-4 text-xs text-faint">
+          Older terminal CLI installations may still show the legacy passcode gate; use
+          iCode Desktop for the new account flow.
         </p>
       </>
     ),
   },
   {
     icon: CreditCard,
-    id: "payment",
-    title: "Payment & continued access",
+    id: "payments",
+    title: "Payments",
     body: (
       <>
-        <p>
-          After the free trial, continued access costs{" "}
-          <strong>1000 RWF</strong>. Accepted payment methods:
-        </p>
+        <p>Payments are started from inside the desktop app:</p>
         <ul className="mt-4 flex flex-col gap-2">
-          <li>• Mobile Money (MoMo)</li>
-          <li>• Bank of Kigali</li>
+          <li>• MTN MoMo — enter your phone number, then confirm the PIN on your phone.</li>
+          <li>• Card/bank — redirected to NardoPay hosted checkout; no card details are collected by iCode.</li>
         </ul>
         <p className="mt-4">
-          Payment verification and passcode issuance are handled by the administrator.
-          The iCode AI website does not process or verify payments.
+          iCode polls the payment status and activates your account automatically once the
+          provider confirms. The iCode AI website does not process or verify payments.
         </p>
       </>
     ),
@@ -152,9 +150,10 @@ const SECTIONS: Section[] = [
           check with <Code>npm --version</Code>.
         </p>
         <p className="mt-4">
-          <strong className="text-fg">iCode AI opens an access page on launch.</strong>{" "}
-          The trial for this PC has ended. Enter your administrator-provided passcode or
-          contact your administrator.
+          <strong className="text-fg">iCode Desktop opens the account gate.</strong>{" "}
+          Sign up or sign in, choose a plan and complete payment in the app. Your
+          entitlement will activate automatically. Older CLI installs may still request a
+          legacy passcode.
         </p>
         <p className="mt-4">
           <strong className="text-fg">iCode AI uses English.</strong> The product interface
@@ -185,8 +184,8 @@ export function Documentation() {
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              Everything you need to install iCode AI, understand the trial, and continue
-              access after it ends.
+              Install iCode AI, create your account, choose a plan and understand how
+              in-app activation works.
             </p>
           </Reveal>
         </div>
@@ -233,8 +232,8 @@ export function Documentation() {
             Related resources
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dim">
-            Continue with the CLI and desktop installation guide, activation, or pricing.
-            Source repositories for the iCode CLI and control server are available on GitHub.
+            Continue with the desktop download, account activation guide, or pricing.
+            Source repositories for the iCode CLI and desktop app are available on GitHub.
           </p>
           <div className="mt-5 flex flex-wrap gap-2.5">
             <Link
@@ -247,7 +246,7 @@ export function Documentation() {
               to="/access"
               className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-dim transition-colors hover:text-accent-400"
             >
-              Activate with a passcode
+              Account & activation
             </Link>
             <Link
               to="/pricing"

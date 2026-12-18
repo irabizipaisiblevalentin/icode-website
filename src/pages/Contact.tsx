@@ -1,22 +1,22 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, CreditCard, KeyRound, MessageSquareText, Terminal } from "lucide-react";
+import { ArrowRight, CreditCard, MessageSquareText, Terminal, UserRound } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../components/animations/Reveal";
 import { useDocumentTitle } from "../lib/route";
 
 const HELP = [
   {
-    icon: KeyRound,
-    title: "Access & passcodes",
-    body: "When your trial ends, iCode AI asks for a passcode. Passcodes are issued by your iCode AI administrator after the payment process.",
-    to: "/documentation#passcode",
-    cta: "See the passcode guide",
+    icon: UserRound,
+    title: "Accounts & activation",
+    body: "Sign up and sign in inside iCode Desktop. Your plan and entitlement follow your account across devices.",
+    to: "/documentation#account",
+    cta: "Read the account guide",
   },
   {
     icon: CreditCard,
-    title: "Payments",
-    body: "Continued access costs 1000 RWF. Payment is handled through Mobile Money (MoMo) or Bank of Kigali under your administrator's instructions.",
+    title: "Plans & payments",
+    body: "Choose a free 3-week trial, 500 RWF/week or 2,000 RWF/month in the app. Pay with MTN MoMo or NardoPay hosted checkout.",
     to: "/pricing",
-    cta: "View pricing & payment",
+    cta: "View plans & payment",
   },
   {
     icon: Terminal,
@@ -47,8 +47,8 @@ export function Contact() {
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              Most questions are answered in the documentation. For access issues and
-              payments, your iCode AI administrator is the person to reach.
+              Most questions are answered in the documentation. Account, plan and
+              payment actions happen inside iCode Desktop — this website is informational.
             </p>
           </Reveal>
         </div>
@@ -88,12 +88,12 @@ export function Contact() {
             </span>
             <div>
               <h2 className="text-[15px] font-semibold tracking-tight text-fg">
-                Managed by your administrator
+                Account-based access
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-dim">
-                Trial extensions, passcodes, and payment confirmation are handled by the
-                iCode AI administrator responsible for your organization or account. The
-                iCode AI website is English-only and does not store passcodes.
+                New users activate through their own account in iCode Desktop. Legacy
+                passcodes remain only for older CLI installations and admin recovery;
+                the website never stores passcodes or card details.
               </p>
               <p className="mt-3 font-mono text-xs text-faint">
                 iCode AI was created by Irabizi Paisible Valentin.

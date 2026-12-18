@@ -12,13 +12,29 @@ export interface ReleaseInfo {
   assets: ReleaseAsset[]
 }
 
-// The desktop app ships its installers from its own release repo — the old
-// VS Code–like editor releases are gone from this site.
+// The desktop app ships its builds from its own release repo. Pin the site to
+// the published v0.2.0 release so a later tag cannot change the download list.
 export const RELEASE_REPO = "irabizipaisiblevalentin/icode-desktop"
-export const RELEASES_URL = `https://github.com/${RELEASE_REPO}/releases/latest`
-const API_URL = `https://api.github.com/repos/${RELEASE_REPO}/releases/latest`
+export const RELEASE_TAG = "v0.2.0"
+export const RELEASES_URL = `https://github.com/${RELEASE_REPO}/releases/tag/${RELEASE_TAG}`
+const API_URL = `https://api.github.com/repos/${RELEASE_REPO}/releases/tags/${RELEASE_TAG}`
 
-export async function fetchLatestRelease(): Promise<ReleaseInfo | null> {
+const RELEASE_DOWNLOAD_BASE = `https://github.com/${RELEASE_REPO}/releases/download/${RELEASE_TAG}`
+
+// Shown when the GitHub API is unavailable so the published assets remain reachable.
+// Sizes match the verified files in the published v0.2.0 release.
+export const FALLBACK_ASSETS: ReleaseAsset[] = [
+  { name: "icode-0.2.0-amd64.deb", size: 139582168, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-amd64.deb` },
+  { name: "icode-0.2.0-x86_64.AppImage", size: 194605032, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-x86_64.AppImage` },
+  { name: "icode-0.2.0-arm64.AppImage", size: 192672944, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-arm64.AppImage` },
+  { name: "icode-0.2.0-x64.tar.gz", size: 191733617, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-x64.tar.gz` },
+  { name: "iCode-0.2.0-x64.zip", size: 178356937, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-x64.zip` },
+  { name: "iCode-0.2.0-arm64.zip", size: 174365109, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-arm64.zip` },
+  { name: "iCode-0.2.0-win32-x64.zip", size: 148424153, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-win32-x64.zip` },
+  { name: "iCode-0.2.0-win32-arm64.zip", size: 145328286, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-win32-arm64.zip` },
+]
+
+export async function fetchDesktopRelease(): Promise<ReleaseInfo | null> {
   try {
     const res = await fetch(API_URL, {
       headers: { Accept: "application/vnd.github+json" },
@@ -93,7 +109,7 @@ export function classifyAssets(assets: ReleaseAsset[]): DownloadGroup {
   for (const asset of assets) {
     const name = asset.name.toLowerCase()
     const arch = archOf(asset.name)
-    if (name.endsWith(".exe")) {
+    if (name.endsWith(".exe") || name.includes("win32") || name.includes("windows")) {
       group.windows.push({ arch: arch ?? "x64", asset })
     } else if (name.endsWith(".dmg")) {
       group.macos.push({ arch: arch ?? "arm64", kind: "dmg", asset })

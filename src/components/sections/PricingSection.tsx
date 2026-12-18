@@ -8,8 +8,8 @@ export function PricingSection() {
       <div className="shell">
         <SectionHeading
           eyebrow="Pricing & access"
-          title="Simple, honest access"
-          description="iCode AI starts with a free trial. After it ends, continued access is available through a simple payment and passcode process."
+          title="Simple plans, activated in the app"
+          description="Choose a free 3-week trial, 500 RWF per week, or 2,000 RWF per month — all from inside iCode Desktop."
         />
 
         <div className="mx-auto max-w-md">
@@ -20,10 +20,9 @@ export function PricingSection() {
           variant="fade"
           className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-faint"
         >
-          iCode AI starts with a 3-week trial. After the trial period, continued access
-          requires an administrator-provided access passcode after the required payment
-          process. Payment verification is handled by the administrator, not by the
-          iCode AI website.
+          Sign up once with your name, email, phone and password. Pay with MTN MoMo or
+          NardoPay hosted checkout, and iCode activates automatically. Your entitlement
+          is tied to your account, not to one machine.
         </Reveal>
       </div>
     </section>

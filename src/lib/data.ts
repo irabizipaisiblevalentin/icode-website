@@ -7,7 +7,7 @@ export const NAV_LINKS = [
   { label: "Download", to: "/installation#download" },
   { label: "Installation", to: "/installation" },
   { label: "Docs", to: "/documentation" },
-  { label: "Activate", to: "/activate" },
+  { label: "Account", to: "/access" },
   { label: "Pricing", to: "/pricing" },
 ] as const;
 
@@ -96,15 +96,35 @@ export const HOW_IT_WORKS = [
   },
 ] as const;
 
-export const TRIAL_FLOW = [
-  { label: "Install", caption: "npm install -g @vln.codes__/icode" },
-  { label: "Run iCode AI", caption: "icode" },
-  { label: "3-Week Trial", caption: "Free access starts" },
-  { label: "Use iCode AI", caption: "Build without limits" },
-  { label: "Trial Ends", caption: "Access page appears" },
-  { label: "Enter Admin Passcode", caption: "Provided by your administrator" },
-  { label: "Continue using iCode AI", caption: "Unlock continued access" },
+export const PLANS = [
+  {
+    id: "trial_3w",
+    name: "Free trial",
+    price: "Free",
+    period: "3 weeks",
+    detail: "No card required — choose it inside the app",
+  },
+  {
+    id: "week_500",
+    name: "Weekly",
+    price: "500 RWF",
+    period: "7 days",
+    detail: "Short-term access for one week",
+  },
+  {
+    id: "month_2000",
+    name: "Monthly",
+    price: "2,000 RWF",
+    period: "30 days",
+    detail: "The best value for regular use",
+  },
 ] as const;
 
-export const PRICE = "1000 RWF";
-export const TRIAL_DURATION = "3-week trial";
+export const ACCOUNT_FLOW = [
+  { label: "Install iCode Desktop", caption: "Windows, macOS or Linux" },
+  { label: "Create your account", caption: "Name, email, phone and password" },
+  { label: "Choose a plan", caption: "Free 3 weeks, 500 RWF/week or 2,000 RWF/month" },
+  { label: "Pay in the app", caption: "MoMo PIN prompt or NardoPay hosted checkout" },
+  { label: "Get activated", caption: "Entitlement is linked to your account" },
+  { label: "Use on another device", caption: "Sign in and iCode unlocks automatically" },
+] as const;

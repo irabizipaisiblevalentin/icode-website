@@ -1,23 +1,23 @@
-import { CreditCard, KeyRound, PlayCircle } from "lucide-react";
+import { CreditCard, MonitorSmartphone, UserRound } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "../components/animations/Reveal";
 import { PricingCard } from "../components/pricing/PricingCard";
 import { useDocumentTitle } from "../lib/route";
 
 const STEPS = [
   {
+    icon: UserRound,
+    title: "Create your account",
+    body: "Sign up inside iCode Desktop with your name, email, phone and password. A username is optional.",
+  },
+  {
     icon: CreditCard,
-    title: "Complete your payment",
-    body: "Pay the continued-access price (1000 RWF) using Mobile Money (MoMo) or Bank of Kigali, following your administrator's instructions.",
+    title: "Pick a plan",
+    body: "Choose the free 3-week trial, 500 RWF per week, or 2,000 RWF per month — all from inside the app.",
   },
   {
-    icon: KeyRound,
-    title: "Receive your passcode",
-    body: "Your administrator verifies the payment and issues an access passcode. Payment verification is an administrator process — not an automated website step.",
-  },
-  {
-    icon: PlayCircle,
-    title: "Enter it in iCode AI",
-    body: "When iCode AI shows the access page after your trial, enter the passcode to continue using iCode AI on that PC.",
+    icon: MonitorSmartphone,
+    title: "Pay and get activated",
+    body: "Confirm MTN MoMo on your phone or complete NardoPay hosted checkout. iCode unlocks automatically and follows your account.",
   },
 ];
 
@@ -36,13 +36,13 @@ export function Pricing() {
           </Reveal>
           <Reveal variant="rise" delay={0.05}>
             <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-gradient">
-              A free trial, then continued access
+              Three plans. One account. Every device.
             </h1>
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              Every new installation gets a 3-week free trial. Continued access costs
-              1000 RWF — pay simply, and an administrator passcode unlocks iCode AI.
+              New accounts can choose a free 3-week trial or a paid plan inside iCode
+              Desktop. This website explains the options — activation happens in the app.
             </p>
           </Reveal>
         </div>
@@ -59,7 +59,7 @@ export function Pricing() {
       <section className="shell pb-28 pt-16 sm:pt-20">
         <Reveal variant="rise">
           <h2 className="text-center text-2xl font-semibold tracking-tight text-fg">
-            How continued access works
+            How access works
           </h2>
         </Reveal>
         <Stagger className="mt-10 grid gap-5 md:grid-cols-3" amount={0.3}>
@@ -79,8 +79,8 @@ export function Pricing() {
         </Stagger>
 
         <Reveal variant="fade" className="mx-auto mt-10 max-w-xl text-center text-sm leading-relaxed text-faint">
-          The iCode AI website provides this information only. It does not process
-          payments, verify payment status, or store passcodes.
+          The iCode AI website provides information only. It does not process payments,
+          verify payment status, collect card details, or activate installations.
         </Reveal>
       </section>
     </>

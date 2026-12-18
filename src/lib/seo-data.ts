@@ -32,7 +32,7 @@ export const organizationSchema: Record<string, unknown> = {
   alternateName: "iCode AI",
   url: SITE_URL,
   description:
-    "iCode AI is an AI coding agent built in Rwanda, helping developers build, debug, and refactor software through CLI, desktop, web, and access-control tools.",
+    "iCode AI is an AI coding agent built in Rwanda, with a desktop app that handles accounts, plans and payments inside the app.",
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/logo-white.png`,
@@ -59,7 +59,7 @@ export const softwareApplicationSchema: Record<string, unknown> = {
   alternateName: "iCode AI",
   applicationCategory: "DeveloperApplication",
   description:
-    "An AI-powered coding agent built in Rwanda that helps developers build, debug, and refactor code from the terminal, desktop app, and web access page.",
+    "An AI-powered coding agent built in Rwanda that helps developers build, debug, and refactor code from the terminal and desktop app, with in-app account activation.",
   url: SITE_URL,
   operatingSystem: "Windows, macOS, Linux, ChromeOS",
   softwareHelp: `${SITE_URL}/documentation`,
@@ -104,22 +104,22 @@ export function resolveSeo(pathname: string, search = ""): PageSeo {
 
     case "/documentation":
       return page(
-        "iCode AI Documentation — Setup, Trial, and Passcodes",
-        "Read the iCode AI documentation for setup, the 3-week free trial, passcode activation, payment guidance, and troubleshooting.",
+        "iCode AI Documentation — Setup, Accounts, and Plans",
+        "Read the iCode AI documentation for desktop setup, account signup, plan selection, MoMo/NardoPay payments, and troubleshooting.",
         "/documentation",
       )
 
     case "/pricing":
       return page(
-        "iCode AI Pricing — Free Trial and Continued Access",
-        "Start with a 3-week iCode AI free trial. Learn how continued access works with an administrator-issued passcode after payment verification.",
+        "iCode AI Pricing — 3-Week Trial, Weekly and Monthly Plans",
+        "Compare the free 3-week trial, 500 RWF weekly plan and 2,000 RWF monthly plan. Plans are chosen and activated inside iCode Desktop.",
         "/pricing",
       )
 
     case "/contact":
       return page(
-        "Contact iCode AI — Access and Installation Help",
-        "Find iCode AI access, passcode, payment, and installation support contacts and answers to common questions.",
+        "Contact iCode AI — Account and Installation Help",
+        "Find answers about iCode AI accounts, desktop activation, plans, payments, and installation.",
         "/contact",
       )
 
@@ -127,8 +127,8 @@ export function resolveSeo(pathname: string, search = ""): PageSeo {
     case "/activate":
       return {
         ...page(
-          "Activate iCode AI — Enter Your Passcode",
-          "Activate your iCode AI installation by entering the passcode issued by your administrator after payment verification.",
+          "Activate iCode AI — In the Desktop App",
+          "Sign up, choose a plan and activate iCode inside the desktop app with MoMo or NardoPay. The website does not activate installations.",
           "/access",
         ),
         robots: hasActivationParams ? "noindex, nofollow" : "index, follow",
