@@ -6,6 +6,7 @@ export const NAV_LINKS = [
   { label: "Features", to: "/#features" },
   { label: "Download", to: "/installation#download" },
   { label: "Installation", to: "/installation" },
+  { label: "Docs", to: "/documentation" },
   { label: "Activate", to: "/activate" },
   { label: "Pricing", to: "/pricing" },
 ] as const;
@@ -48,17 +49,17 @@ export const FEATURES = [
   {
     icon: "terminal",
     title: "Terminal First",
-    body: "No separate web app to juggle. ICODE runs inside the terminal you already use every day, keeping your flow intact.",
+    body: "No separate web app to juggle. iCode AI runs inside the terminal you already use every day, keeping your flow intact.",
   },
   {
     icon: "zap",
     title: "Fast Installation",
-    body: "A single global npm command and ICODE is ready. No platform installer, no daemon, no background services.",
+    body: "A single global npm command and the iCode CLI is ready. No platform installer, no daemon, and no background services.",
   },
   {
     icon: "workflow",
     title: "Developer Workflow",
-    body: "Designed around real software workflows: start a session, describe what you are building, and let ICODE work with you.",
+    body: "Designed around real software workflows: start a session, describe what you are building, and let iCode AI work with you.",
   },
   {
     icon: "seconds",
@@ -76,33 +77,33 @@ export const HOW_IT_WORKS = [
   {
     step: "01",
     title: "Install",
-    body: "Install ICODE globally with a single npm command. Node.js is the only prerequisite.",
+    body: "Install the iCode CLI globally with a single npm command. Node.js is the only prerequisite.",
   },
   {
     step: "02",
     title: "Launch",
-    body: "Run icode in any terminal. Your interactive ICODE session opens instantly.",
+    body: "Run icode in any terminal. Your interactive iCode AI session opens instantly.",
   },
   {
     step: "03",
     title: "Build",
-    body: "Describe what you are working on. ICODE helps you build, debug, and refactor your project.",
+    body: "Describe what you are working on. iCode AI helps you build, debug, and refactor your project.",
   },
   {
     step: "04",
     title: "Ship",
-    body: "Your work stays in your workflow. From first edit to shipped feature, ICODE stays with you.",
+    body: "Your work stays in your workflow. From first edit to shipped feature, iCode AI stays with you.",
   },
 ] as const;
 
 export const TRIAL_FLOW = [
   { label: "Install", caption: "npm install -g @vln.codes__/icode" },
-  { label: "Run ICODE", caption: "icode" },
+  { label: "Run iCode AI", caption: "icode" },
   { label: "3-Week Trial", caption: "Free access starts" },
-  { label: "Use ICODE", caption: "Build without limits" },
+  { label: "Use iCode AI", caption: "Build without limits" },
   { label: "Trial Ends", caption: "Access page appears" },
   { label: "Enter Admin Passcode", caption: "Provided by your administrator" },
-  { label: "Continue Using ICODE", caption: "Unlock continued access" },
+  { label: "Continue using iCode AI", caption: "Unlock continued access" },
 ] as const;
 
 export const PRICE = "1000 RWF";

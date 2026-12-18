@@ -46,11 +46,11 @@ export function Nav() {
           <Link
             to="/"
             className="group flex items-center gap-2.5"
-            aria-label="ICODE home"
+            aria-label="iCode AI home"
           >
             <img
               src="/logo-white.png"
-              alt="ICODE"
+              alt="iCode AI"
               width={200}
               height={50}
               className="h-8 w-auto opacity-90 transition-opacity group-hover:opacity-100 sm:h-9"
@@ -86,7 +86,7 @@ export function Nav() {
               to="/installation"
               className="hidden h-9 items-center gap-2 rounded-lg border border-edge-strong bg-white/[0.05] px-4 text-sm font-medium text-fg transition-all hover:border-accent-500/50 hover:bg-white/[0.08] sm:inline-flex"
             >
-              Install ICODE
+              Install iCode AI
             </Link>
             <button
               type="button"
@@ -136,7 +136,7 @@ export function Nav() {
                   to="/installation"
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 font-semibold text-black"
                 >
-                  Install ICODE
+                  Install iCode AI
                 </Link>
                 <Link
                   to="/admin"

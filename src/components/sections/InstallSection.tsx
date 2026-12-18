@@ -14,22 +14,22 @@ const STEPS = [
   {
     icon: FileCode2,
     title: "Install Node.js",
-    body: "Node.js ships with npm — the package manager ICODE is installed through.",
+    body: "Node.js ships with npm — the package manager used to install the iCode CLI.",
   },
   {
     icon: Terminal,
-    title: "Install ICODE",
+    title: "Install iCode AI",
     body: "Run one global command. No daemons, no background services.",
   },
   {
     icon: Rocket,
-    title: "Launch ICODE",
-    body: "Run icode in any terminal to open your interactive session.",
+    title: "Launch iCode AI",
+    body: "Run icode in any terminal to open your interactive iCode AI session.",
   },
   {
     icon: MousePointerClick,
     title: "Start building",
-    body: "Describe what you are building and work with ICODE from there.",
+    body: "Describe what you are building and work with iCode AI from there.",
   },
 ];
 
@@ -42,8 +42,8 @@ export function InstallSection() {
       <div className="shell">
         <SectionHeading
           eyebrow="Installation"
-          title="Get ICODE running in minutes"
-          description="One prerequisite, one command, and you are inside your first ICODE session."
+          title="Get iCode AI running in minutes"
+          description="One prerequisite, one command, and you are inside your first iCode AI session."
         />
 
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
@@ -119,7 +119,7 @@ export function InstallSection() {
                     </span>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-faint">
-                    Launching ICODE opens your interactive coding session in the terminal.
+                    Launching iCode opens your interactive iCode AI session in the terminal.
                   </p>
                 </div>
               </div>
@@ -138,7 +138,7 @@ export function InstallSection() {
             to="/installation#download"
             className="group inline-flex items-center gap-2 text-sm font-medium text-accent-400 transition-colors hover:text-accent-300"
           >
-            Download the desktop app
+            Download iCode Desktop
             <ArrowRight
               className="size-4 transition-transform group-hover:translate-x-0.5"
               aria-hidden

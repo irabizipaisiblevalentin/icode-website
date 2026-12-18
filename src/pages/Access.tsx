@@ -120,7 +120,7 @@ function PayMethod({
 }
 
 export function Access() {
-  useDocumentTitle("Activate ICODE — 3-week free trial");
+  useDocumentTitle("Activate iCode AI — 3-week free trial");
   const [params] = useSearchParams();
   const reduced = useReducedMotion();
 
@@ -156,15 +156,15 @@ export function Access() {
           message: "Passcode verified successfully. Thank you!",
           hint: waitMachine
             ? "Return to the Terminal and run again: icode"
-            : "You can now use ICODE.",
+            : "You can now use iCode AI.",
         });
       } else if (data.rate_limited) {
         setResult({ kind: "info", message: "Too many attempts. Try again in a moment." });
       } else if (data.reason === "blocked") {
         setResult({
           kind: "error",
-          message: "Your access to ICODE with this passcode has been revoked.",
-          hint: "Please contact the ICODE admin.",
+          message: "Your access to iCode AI with this passcode has been revoked.",
+          hint: "Please contact the iCode AI administrator.",
         });
       } else if (data.reason === "expired") {
         setResult({
@@ -193,18 +193,18 @@ export function Access() {
           <Reveal variant="fade">
             <span className="eyebrow inline-flex items-center gap-2">
               <Terminal className="size-3.5" aria-hidden />
-              Activate ICODE
+              Activate iCode AI
             </span>
           </Reveal>
           <Reveal variant="rise" delay={0.05}>
             <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-gradient">
-              Unlock your <span className="text-gradient-accent">ICODE</span>
+              Unlock your <span className="text-gradient-accent">iCode AI</span>
             </h1>
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-relaxed text-dim sm:text-base">
               Start with a free {PRICE.includes("1,000") ? "3-week" : ""} trial and enter your
-              passcode to keep ICODE running after it ends.
+              passcode to keep iCode AI running after it ends.
             </p>
           </Reveal>
         </div>
@@ -228,7 +228,7 @@ export function Access() {
                   <PartyPopper className="size-6" aria-hidden />
                 </span>
                 <h2 className="relative mt-5 text-[22px] font-semibold tracking-tight text-fg">
-                  Welcome to ICODE
+                  Welcome to iCode AI
                 </h2>
                 <p className="relative mt-2 text-sm leading-relaxed text-dim">
                   Your free <span className="font-semibold text-accent-400">3-week trial</span> is
@@ -253,7 +253,7 @@ export function Access() {
                   <div className="flex items-start gap-3 rounded-xl border border-edge bg-white/[0.03] p-4 text-left">
                     <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent-400" aria-hidden />
                     <p className="text-[13px] leading-relaxed text-dim">
-                      Use ICODE with no limits while the trial lasts. No card required.
+                      Use iCode AI with no limits while the trial lasts. No card required.
                     </p>
                   </div>
                   <div className="flex items-start gap-3 rounded-xl border border-edge bg-white/[0.03] p-4 text-left">
@@ -279,7 +279,7 @@ export function Access() {
                       Enter your passcode
                     </h2>
                     <p className="text-[13px] text-faint">
-                      Provided by your ICODE administrator.
+                      Provided by your iCode AI administrator.
                     </p>
                   </div>
                 </div>
@@ -292,12 +292,12 @@ export function Access() {
                       if (e.key === "Enter") void submit();
                     }}
                     type="text"
-                    placeholder="ICODE-XXXX-XXXX"
+                    placeholder="iCode AI-XXXX-XXXX"
                     maxLength={64}
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}
-                    aria-label="ICODE passcode"
+                    aria-label="iCode AI passcode"
                     className={INPUT_CLS}
                   />
                   <button type="button" onClick={() => void submit()} disabled={busy} className={PRIMARY_BTN}>
@@ -306,7 +306,7 @@ export function Access() {
                     ) : (
                       <ArrowRight className="size-4" aria-hidden />
                     )}
-                    {busy ? "Verifying…" : "Continue to ICODE"}
+                    {busy ? "Verifying…" : "Continue to iCode AI"}
                   </button>
                   {waitMachine && (
                     <p className="text-center text-xs text-faint">
@@ -367,12 +367,12 @@ export function Access() {
                       if (e.key === "Enter") void submit();
                     }}
                     type="text"
-                    placeholder="ICODE-XXXX-XXXX"
+                    placeholder="iCode AI-XXXX-XXXX"
                     maxLength={64}
                     autoComplete="off"
                     autoCapitalize="off"
                     spellCheck={false}
-                    aria-label="ICODE passcode"
+                    aria-label="iCode AI passcode"
                     className={INPUT_CLS}
                   />
                   <button type="button" onClick={() => void submit()} disabled={busy} className={PRIMARY_BTN}>

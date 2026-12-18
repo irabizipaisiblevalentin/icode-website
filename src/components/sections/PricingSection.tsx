@@ -9,7 +9,7 @@ export function PricingSection() {
         <SectionHeading
           eyebrow="Pricing & access"
           title="Simple, honest access"
-          description="ICODE starts with a free trial. After it ends, continued access is available through a simple payment and passcode process."
+          description="iCode AI starts with a free trial. After it ends, continued access is available through a simple payment and passcode process."
         />
 
         <div className="mx-auto max-w-md">
@@ -20,10 +20,10 @@ export function PricingSection() {
           variant="fade"
           className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-faint"
         >
-          ICODE starts with a 3-week trial. After the trial period, continued access
+          iCode AI starts with a 3-week trial. After the trial period, continued access
           requires an administrator-provided access passcode after the required payment
           process. Payment verification is handled by the administrator, not by the
-          ICODE website.
+          iCode AI website.
         </Reveal>
       </div>
     </section>

@@ -21,7 +21,7 @@ export function FeatureGrid() {
         <SectionHeading
           eyebrow="Features"
           title="Built for the way you actually code"
-          description="Everything about ICODE is designed around one idea: intelligent development happens where the developer is — inside the terminal."
+          description="Everything about iCode AI is designed around one idea: intelligent development happens where the developer is — inside the terminal."
         />
 
         <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -61,7 +61,7 @@ export function FeatureGrid() {
           variant="fade"
           className="mx-auto mt-12 max-w-2xl text-center text-sm text-faint"
         >
-          ICODE runs on Windows, macOS, and Linux — one command, the same experience
+          iCode AI runs on Windows, macOS, and Linux — one command, the same experience
           everywhere.
         </Reveal>
       </div>

@@ -1,32 +1,41 @@
 import { Link } from "react-router-dom";
 
 const FOOTER_LINKS = [
-  { label: "Product", to: "/#product", external: false },
-  { label: "Installation", to: "/installation", external: false },
-  { label: "Documentation", to: "/documentation", external: false },
-  { label: "Activate", to: "/access", external: false },
-  { label: "Pricing", to: "/pricing", external: false },
-  { label: "Contact", to: "/contact", external: false },
-  { label: "Admin", to: "/admin/login", external: false },
+  { label: "Product", to: "/#product" },
+  { label: "Installation", to: "/installation" },
+  { label: "Documentation", to: "/documentation" },
+  { label: "Activate", to: "/access" },
+  { label: "Pricing", to: "/pricing" },
+  { label: "Contact", to: "/contact" },
+  { label: "Admin", to: "/admin/login" },
+] as const;
+
+const PROJECT_LINKS = [
+  { label: "GitHub organization", href: "https://github.com/icode-agent" },
+  { label: "Website source", href: "https://github.com/irabizipaisiblevalentin/icode-website" },
+  { label: "CLI source", href: "https://github.com/irabizipaisiblevalentin/icode-cli" },
+  { label: "Desktop releases", href: "https://github.com/irabizipaisiblevalentin/icode-desktop" },
+  { label: "Control server", href: "https://github.com/irabizipaisiblevalentin/icode" },
+  { label: "Editor (experiment)", href: "https://github.com/irabizipaisiblevalentin/icode-editor" },
 ] as const;
 
 export function Footer() {
   return (
     <footer className="relative z-10 border-t border-edge">
-      <div className="shell flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between">
-        <div className="max-w-xs">
-          <Link to="/" className="flex items-center gap-2.5" aria-label="ICODE home">
+      <div className="shell grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_1fr]">
+        <div className="max-w-sm">
+          <Link to="/" className="flex items-center gap-2.5" aria-label="iCode AI home">
             <img
               src="/logo-white.png"
-              alt="ICODE"
+              alt="iCode AI"
               width={200}
               height={50}
               className="h-8 w-auto sm:h-9"
             />
           </Link>
           <p className="mt-4 text-sm leading-relaxed text-faint">
-            A modern AI coding agent that brings intelligent software development
-            directly to your terminal.
+            iCode AI is an AI coding agent built in Rwanda for developers worldwide.
+            It brings intelligent software development to the terminal, desktop, and web.
           </p>
         </div>
 
@@ -34,7 +43,7 @@ export function Footer() {
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">
             Explore
           </span>
-          <div className="grid grid-cols-2 gap-x-10 gap-y-3 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-3">
             {FOOTER_LINKS.map((link) =>
               link.to.startsWith("/#") ? (
                 <Link
@@ -57,16 +66,35 @@ export function Footer() {
             )}
           </div>
         </nav>
+
+        <div className="flex flex-col gap-5">
+          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-faint">
+            Official project
+          </span>
+          <div className="grid grid-cols-1 gap-y-3 sm:grid-cols-2 lg:grid-cols-1">
+            {PROJECT_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-dim transition-colors hover:text-accent-400"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="border-t border-edge/60">
         <div className="shell flex flex-col items-center justify-between gap-3 py-6 sm:flex-row">
           <p className="text-xs text-faint">
-            © 2026 ICODE · Created by Irabizi Paisible Valentin
+            © 2026 iCode AI · Created by Irabizi Paisible Valentin
           </p>
           <p className="flex items-center gap-2 font-mono text-[11px] text-faint">
             <span className="inline-block size-1.5 rounded-full bg-accent-500/70" aria-hidden />
-            ICODE is English-only
+            Built in Rwanda · English interface
           </p>
         </div>
       </div>

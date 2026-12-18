@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Terminal, FileCode2, Rocket, MousePointerClick, Check, ExternalLink, CircleHelp } from "lucide-react";
 import { OSSelector } from "../components/installation/OSSelector";
 import { InstallCommand } from "../components/installation/InstallCommand";
@@ -16,34 +17,34 @@ const FULL_SCRIPT: ScriptLine[] = [
   { type: "typed", text: "npm install -g @vln.codes__/icode" },
   { type: "output", text: "Adding icode to your global packages…" },
   { type: "progress", label: "icode@latest" },
-  { type: "output", text: "ICODE installed successfully.", accent: true },
+  { type: "output", text: "iCode AI installed successfully.", accent: true },
   { type: "blank" },
   { type: "typed", text: "icode" },
-  { type: "output", text: "Welcome to ICODE. What are you building today?", accent: true },
+  { type: "output", text: "Welcome to iCode AI. What are you building today?", accent: true },
 ];
 
 const STEPS = [
   {
     icon: FileCode2,
     title: "Install Node.js",
-    body: "ICODE runs on Node.js. Download it from the official website, install it, and reopen your terminal so the new PATH takes effect.",
+    body: "iCode AI runs on Node.js. Download it from the official website, install it, and reopen your terminal so the new PATH takes effect.",
     meta: "nodejs.org",
   },
   {
     icon: Terminal,
-    title: "Install ICODE globally",
+    title: "Install the iCode CLI globally",
     body: (
       <>
         Run <code className="rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[12.5px] text-accent-400">npm install -g @vln.codes__/icode</code>.{" "}
-        This installs ICODE once and makes it available anywhere on your computer.
+        This installs the iCode CLI once and makes it available anywhere on your computer.
       </>
     ),
     meta: "npm",
   },
   {
     icon: Rocket,
-    title: "Launch ICODE",
-    body: "Type icode and press Enter. ICODE opens its interactive terminal session.",
+    title: "Launch iCode AI",
+    body: "Type icode and press Enter. iCode AI opens its interactive terminal session.",
     meta: "$ icode",
   },
   {
@@ -61,16 +62,16 @@ const FAQS = [
   },
   {
     q: "Do I need to install anything else?",
-    a: "No. Node.js is the only prerequisite. ICODE has no daemons, installers, or background services.",
+    a: "No. Node.js is the only prerequisite. iCode AI has no daemons, installers, or background services.",
   },
   {
     q: "The command works, but I see a trial notice.",
-    a: "New installations start with a 3-week trial. It is measured on the PC where ICODE runs, so reinstalling does not reset it.",
+    a: "New installations start with a 3-week trial. It is measured on the PC where iCode AI runs, so reinstalling does not reset it.",
   },
 ];
 
 export function Installation() {
-  useDocumentTitle("Installation — ICODE");
+  useDocumentTitle("Installation — iCode AI");
   const [os, setOs] = useState<OsId>("linux");
 
   return (
@@ -85,13 +86,17 @@ export function Installation() {
           </Reveal>
           <Reveal variant="rise" delay={0.05}>
             <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-gradient">
-              Get ICODE running in minutes
+              Get iCode AI running in minutes
             </h1>
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
               One prerequisite, one command, one launch. Here is the complete,
-              step-by-step walkthrough.
+              step-by-step walkthrough. For setup and passcode details, see the{" "}
+              <Link to="/documentation" className="text-accent-400 hover:underline">
+                iCode AI documentation
+              </Link>
+              .
             </p>
           </Reveal>
         </div>
@@ -150,7 +155,7 @@ export function Installation() {
                   Get the latest Node.js
                 </p>
                 <p className="text-sm text-faint">
-                  Official download — includes npm, which ICODE is installed with.
+                  Official download — includes npm, which the iCode CLI is installed with.
                 </p>
               </div>
               <ExternalLink className="size-4 shrink-0 text-faint" aria-hidden />

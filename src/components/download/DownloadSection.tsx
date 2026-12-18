@@ -219,7 +219,7 @@ export function DownloadSection({ className }: { className?: string }) {
       <div className="shell">
         <SectionHeading
           eyebrow="Desktop app"
-          title="Download iCode for desktop"
+          title="Download iCode Desktop"
           description={
             version
               ? `Native installers for Windows, macOS, Linux and ChromeOS. Version ${version} — the engine and the free models router are built in.`

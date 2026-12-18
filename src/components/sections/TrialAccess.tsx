@@ -19,9 +19,9 @@ export function TrialAccess() {
               title="Start with a free three-week trial"
               description={
                 <>
-                  New ICODE installations begin with a{" "}
+                  New iCode AI installations begin with a{" "}
                   <span className="font-semibold text-accent-400">{TRIAL_DURATION}</span>.
-                  When it ends, ICODE shows an access page that asks for a passcode.
+                  When it ends, iCode AI shows an access page that asks for a passcode.
                 </>
               }
             />
@@ -41,9 +41,9 @@ export function TrialAccess() {
                   <Info className="size-4.5" aria-hidden />
                 </span>
                 <p className="text-sm leading-relaxed text-dim">
-                  If ICODE was already started on this PC before, your trial already
+                  If iCode AI was already started on this PC before, your trial already
                   granted its access there. This is an honest trial on the actual
-                  machine ICODE runs on.
+                  machine iCode AI runs on.
                 </p>
               </div>
             </div>
@@ -62,11 +62,11 @@ export function TrialAccess() {
               <div className="glass-strong soft-shadow rounded-2xl p-7 sm:p-9">
                 <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] text-faint">
                   <CircleDot className="size-3.5 text-accent-400" aria-hidden />
-                  ICODE — ACCESS
+                  iCode AI — ACCESS
                 </p>
 
                 <h3 className="mt-5 text-xl font-semibold tracking-tight text-fg">
-                  Your ICODE trial has ended.
+                  Your iCode AI trial has ended.
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-dim">
                   Enter your access passcode to continue.
@@ -103,7 +103,7 @@ export function TrialAccess() {
                     Continue
                   </button>
                   <p className="text-xs leading-relaxed text-faint">
-                    Need a passcode? Contact your ICODE administrator.
+                    Need a passcode? Contact your iCode AI administrator.
                   </p>
                 </div>
               </div>

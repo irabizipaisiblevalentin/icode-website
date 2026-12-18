@@ -17,7 +17,7 @@ export function FinalCta() {
         </Reveal>
         <Reveal variant="rise" delay={0.1}>
           <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-dim sm:text-lg">
-            Install ICODE and bring an AI coding agent into your terminal.
+            Install iCode AI and bring an AI coding agent into your terminal.
           </p>
         </Reveal>
         <Reveal variant="rise" delay={0.18}>
@@ -27,7 +27,7 @@ export function FinalCta() {
                 to="/installation"
                 className="group inline-flex h-12 items-center gap-2 rounded-xl bg-accent-500 px-8 text-[15px] font-semibold text-black shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_14px_44px_-10px_rgba(61,216,186,.6)] transition-all hover:-translate-y-0.5 hover:bg-accent-400 active:scale-[0.98]"
               >
-                Install ICODE
+                Install iCode AI
                 <ArrowRight
                   className="size-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden

@@ -31,7 +31,7 @@ export function CreatorSection() {
             <figure className="relative overflow-hidden rounded-3xl border border-edge bg-panel soft-shadow">
               <img
                 src="/owner.jpg"
-                alt="Irabizi Paisible Valentin — creator of ICODE"
+                alt="Irabizi Paisible Valentin — creator of iCode AI"
                 width={1200}
                 height={1800}
                 loading="lazy"
@@ -51,7 +51,7 @@ export function CreatorSection() {
                     Irabizi Paisible Valentin
                   </p>
                   <p className="font-mono text-[11px] tracking-wider text-white/70">
-                    CREATOR OF ICODE
+                    CREATOR OF iCode AI
                   </p>
                 </div>
               </figcaption>
@@ -76,9 +76,9 @@ export function CreatorSection() {
 
           <Reveal variant="rise" delay={0.12}>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              A young innovator and engineer behind ICODE. Irabizi works across AI,
-              cybersecurity, and software engineering — and turns that experience into
-              an intelligent coding agent that lives in your terminal.
+              Irabizi Paisible Valentin is the creator of iCode AI, an AI coding agent built in Rwanda
+              for developers worldwide. His work across AI, cybersecurity, and software engineering
+              shapes an ecosystem of CLI, Desktop, Web, and Control Server components.
             </p>
           </Reveal>
 
@@ -103,7 +103,7 @@ export function CreatorSection() {
           <Reveal variant="rise" delay={0.24}>
             <blockquote className="mt-9 border-l-2 border-accent-500/50 pl-5">
               <p className="font-mono text-sm leading-relaxed text-faint">
-                Build, debug, refactor, ship — from the terminal. ICODE is built around
+                Build, debug, refactor, ship — from the terminal. iCode AI is built around
                 one idea: intelligent development starts where the developer already is.
               </p>
             </blockquote>

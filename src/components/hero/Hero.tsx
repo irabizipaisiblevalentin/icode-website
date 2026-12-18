@@ -8,12 +8,12 @@ import { usePrefersReducedMotion } from "../../lib/hooks";
 
 const HERO_LINES: ScriptLine[] = [
   { type: "typed", text: "npm install -g @vln.codes__/icode" },
-  { type: "output", text: "Installing ICODE..." },
+  { type: "output", text: "Installing iCode AI..." },
   { type: "progress", label: "icode@latest" },
-  { type: "output", text: "ICODE installed successfully.", accent: true },
+  { type: "output", text: "iCode AI installed successfully.", accent: true },
   { type: "blank" },
   { type: "typed", text: "icode" },
-  { type: "output", text: "Welcome to ICODE. What are you building today?", accent: true },
+  { type: "output", text: "Welcome to iCode AI. What are you building today?", accent: true },
 ];
 
 const FLOATERS = [
@@ -55,7 +55,7 @@ export function Hero() {
             transition={{ delay: 0.15, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mt-5 text-[clamp(1.35rem,3.4vw,2rem)] font-semibold tracking-[-0.02em] text-balance"
           >
-            Your AI coding agent.
+            iCode AI, your AI coding agent.
           </motion.p>
 
           <motion.p
@@ -64,8 +64,9 @@ export function Hero() {
             transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             className="mt-4 max-w-xl text-[15px] leading-relaxed text-dim sm:text-lg"
           >
-            Build, debug, refactor, and ship software directly from your terminal
-            with ICODE.
+            Built in Rwanda for developers worldwide. Build, debug, refactor, and
+            ship software directly from your terminal with iCode AI. Its ecosystem
+            includes CLI, Desktop, Web, and Control Server components.
           </motion.p>
 
           <motion.div
@@ -79,7 +80,7 @@ export function Hero() {
                 to="/installation"
                 className="group inline-flex h-12 items-center gap-2 rounded-xl bg-accent-500 px-7 text-[15px] font-semibold text-black shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_14px_40px_-10px_rgba(61,216,186,.6)] transition-all hover:-translate-y-0.5 hover:bg-accent-400 active:scale-[0.98]"
               >
-                Install ICODE
+                Install iCode AI
                 <ArrowRight
                   className="size-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden

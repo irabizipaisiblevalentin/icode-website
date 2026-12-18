@@ -1,4 +1,5 @@
 import { Terminal, Rocket, CreditCard, ShieldCheck, Info, HelpCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Reveal } from "../components/animations/Reveal";
 import { InstallCommand } from "../components/installation/InstallCommand";
 import { useDocumentTitle } from "../lib/route";
@@ -28,13 +29,13 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          ICODE runs from the terminal and is installed with a single global npm
+          iCode AI runs from the terminal and is installed with a single global npm
           command. The only prerequisite is Node.js (which includes npm).
         </p>
         <ol className="mt-4 flex flex-col gap-2">
           <li>1. Install Node.js and reopen your terminal.</li>
           <li>2. Run the install command below.</li>
-          <li>3. Launch ICODE with <Code>{LAUNCH_COMMAND}</Code>.</li>
+          <li>3. Launch iCode AI with <Code>{LAUNCH_COMMAND}</Code>.</li>
         </ol>
         <div className="mt-4">
           <InstallCommand />
@@ -53,21 +54,21 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          Every new ICODE installation starts with a <strong>3-week (21-day) trial</strong>.
-          The trial is tracked on the PC where ICODE runs, not by a file ICODE can
+          Every new iCode AI installation starts with a <strong>3-week (21-day) trial</strong>.
+          The trial is tracked on the PC where iCode AI runs, not by a file iCode AI can
           delete or a fresh install can erase.
         </p>
         <ul className="mt-4 flex flex-col gap-2">
           <li>
-            • Reinstalling ICODE on the same PC keeps the same trial — it does not
+            • Reinstalling iCode AI on the same PC keeps the same trial — it does not
             reset.
           </li>
           <li>
             • A different PC receives its own trial, so a genuine first-time install is
-            always able to try ICODE.
+            always able to try iCode AI.
           </li>
           <li>
-            • When the trial ends, ICODE shows an access page inside the terminal.
+            • When the trial ends, iCode AI shows an access page inside the terminal.
           </li>
         </ul>
       </>
@@ -80,12 +81,12 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          When your trial ends, ICODE asks for an <strong>access passcode</strong>.{" "}
-          Passcodes are issued by the ICODE administrator after the required payment
+          When your trial ends, iCode AI asks for an <strong>access passcode</strong>.{" "}
+          Passcodes are issued by the iCode AI administrator after the required payment
           process — they are never embedded in the product or on this website.
         </p>
         <p className="mt-4">
-          Enter the passcode when prompted and ICODE continues running. If you do not
+          Enter the passcode when prompted and iCode AI continues running. If you do not
           have one, contact your administrator.
         </p>
       </>
@@ -107,7 +108,7 @@ const SECTIONS: Section[] = [
         </ul>
         <p className="mt-4">
           Payment verification and passcode issuance are handled by the administrator.
-          The ICODE website does not process or verify payments.
+          The iCode AI website does not process or verify payments.
         </p>
       </>
     ),
@@ -151,12 +152,12 @@ const SECTIONS: Section[] = [
           check with <Code>npm --version</Code>.
         </p>
         <p className="mt-4">
-          <strong className="text-fg">ICODE opens an access page on launch.</strong>{" "}
+          <strong className="text-fg">iCode AI opens an access page on launch.</strong>{" "}
           The trial for this PC has ended. Enter your administrator-provided passcode or
           contact your administrator.
         </p>
         <p className="mt-4">
-          <strong className="text-fg">ICODE uses English.</strong> The product interface
+          <strong className="text-fg">iCode AI uses English.</strong> The product interface
           is English-only by design.
         </p>
       </>
@@ -165,7 +166,7 @@ const SECTIONS: Section[] = [
 ];
 
 export function Documentation() {
-  useDocumentTitle("Documentation — ICODE");
+  useDocumentTitle("Documentation — iCode AI");
 
   return (
     <>
@@ -179,12 +180,12 @@ export function Documentation() {
           </Reveal>
           <Reveal variant="rise" delay={0.05}>
             <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,3.8rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-gradient">
-              Install, use, and manage ICODE
+              Install, use, and manage iCode AI
             </h1>
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              Everything you need to install ICODE, understand the trial, and continue
+              Everything you need to install iCode AI, understand the trial, and continue
               access after it ends.
             </p>
           </Reveal>
@@ -225,6 +226,54 @@ export function Documentation() {
           </Reveal>
         ))}
       </main>
+
+      <section className="shell pb-24 sm:pb-32" aria-labelledby="related-resources">
+        <Reveal variant="rise">
+          <h2 id="related-resources" className="text-xl font-semibold tracking-tight text-fg">
+            Related resources
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-dim">
+            Continue with the CLI and desktop installation guide, activation, or pricing.
+            Source repositories for the iCode CLI and control server are available on GitHub.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            <Link
+              to="/installation"
+              className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-dim transition-colors hover:text-accent-400"
+            >
+              iCode CLI &amp; Desktop installation
+            </Link>
+            <Link
+              to="/access"
+              className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-dim transition-colors hover:text-accent-400"
+            >
+              Activate with a passcode
+            </Link>
+            <Link
+              to="/pricing"
+              className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-dim transition-colors hover:text-accent-400"
+            >
+              Pricing &amp; continued access
+            </Link>
+            <a
+              href="https://github.com/irabizipaisiblevalentin/icode-cli"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-dim transition-colors hover:text-accent-400"
+            >
+              CLI source on GitHub
+            </a>
+            <a
+              href="https://github.com/irabizipaisiblevalentin/icode"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium text-dim transition-colors hover:text-accent-400"
+            >
+              Control server on GitHub
+            </a>
+          </div>
+        </Reveal>
+      </section>
     </>
   );
 }

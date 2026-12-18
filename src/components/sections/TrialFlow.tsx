@@ -10,12 +10,12 @@ type NodeKind = "rocket" | "trial" | "use" | "end" | "pass" | "done";
 
 const MILESTONES_LABEL: Record<string, NodeKind> = {
   Install: "rocket",
-  "Run ICODE": "rocket",
+  "Run iCode AI": "rocket",
   "3-Week Trial": "trial",
-  "Use ICODE": "use",
+  "Use iCode AI": "use",
   "Trial Ends": "end",
   "Enter Admin Passcode": "pass",
-  "Continue Using ICODE": "done",
+  "Continue using iCode AI": "done",
 };
 
 function NodeIcon({ kind }: { kind: NodeKind }) {
@@ -74,7 +74,7 @@ export function TrialFlow() {
               const kind: NodeKind = MILESTONES_LABEL[node.label] ?? "use";
               const isActive = active >= i;
               const isEnd = node.label === "Trial Ends";
-              const isFinal = node.label === "Continue Using ICODE";
+              const isFinal = node.label === "Continue using iCode AI";
               return (
                 <motion.li
                   key={node.label}

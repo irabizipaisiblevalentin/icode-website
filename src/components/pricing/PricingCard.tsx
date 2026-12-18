@@ -32,7 +32,7 @@ export function PricingCard({ compact = false }: PricingCardProps) {
 
         <div className="relative flex items-center justify-between">
           <span className="font-mono text-[13px] font-semibold tracking-[0.3em] text-fg">
-            ICODE
+            iCode AI
           </span>
           <span className="flex items-center gap-1.5 rounded-full border border-accent-500/40 bg-accent-500/10 px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-accent-400">
             <Sparkles className="size-3" aria-hidden />
@@ -77,13 +77,13 @@ export function PricingCard({ compact = false }: PricingCardProps) {
             to="/installation"
             className="group inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-accent-500 font-semibold text-black shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_14px_40px_-10px_rgba(61,216,186,.6)] transition-all hover:-translate-y-0.5 hover:bg-accent-400 active:scale-[0.98]"
           >
-            Get ICODE
+            Get iCode AI
           </Link>
         </div>
 
         {!compact && (
           <p className="relative mt-5 text-center text-xs leading-relaxed text-faint">
-            To continue using ICODE after your trial, follow the payment instructions
+            To continue using iCode AI after your trial, follow the payment instructions
             and obtain an access passcode from the administrator.
           </p>
         )}

@@ -83,7 +83,7 @@ interface ConfirmState {
 }
 
 export function Admin() {
-  useDocumentTitle("Admin — ICODE");
+  useDocumentTitle("Admin — iCode AI");
   const reduced = useReducedMotion();
 
   const [token, setTokenState] = useState(getAdminToken);
@@ -264,7 +264,7 @@ export function Admin() {
   const revoke = (p: PasscodeRecord) =>
     askConfirm({
       title: "Revoke this access?",
-      text: "This passcode will be revoked. The user will no longer be able to use ICODE with it.",
+      text: "This passcode will be revoked. The user will no longer be able to use iCode AI with it.",
       yesLabel: "Revoke",
       danger: true,
       action: async () => {
@@ -287,7 +287,7 @@ export function Admin() {
   const blockUser = (u: UserRecord) =>
     askConfirm({
       title: "Block this user?",
-      text: `"${u.customer_name || u.machine_id.slice(0, 8)}" will no longer be able to use ICODE on this machine.`,
+      text: `"${u.customer_name || u.machine_id.slice(0, 8)}" will no longer be able to use iCode AI on this machine.`,
       yesLabel: "Block",
       danger: true,
       action: async () => {
@@ -331,7 +331,7 @@ export function Admin() {
                 Control center
               </span>
               <h1 className="mt-4 text-[clamp(2.2rem,5.5vw,3.6rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-gradient">
-                ICODE <span className="text-gradient-accent">Admin</span>
+                iCode AI <span className="text-gradient-accent">Admin</span>
               </h1>
               <p className="mt-4 text-[15px] leading-relaxed text-dim">
                 Verify payments, manage passcodes, and monitor trials — all in one place.
@@ -1047,7 +1047,7 @@ function UsersPanel({
           <div>
             <h2 className="text-[15px] font-semibold tracking-tight text-fg">Users</h2>
             <p className="mt-0.5 text-xs text-faint">
-              Everyone using ICODE, with their access and activity this month.
+              Everyone using iCode AI, with their access and activity this month.
             </p>
           </div>
           <input

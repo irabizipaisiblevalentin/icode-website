@@ -11,7 +11,7 @@ import { CreatorSection } from "../components/sections/CreatorSection";
 import { FinalCta } from "../components/sections/FinalCta";
 
 export function Home() {
-  useDocumentTitle("ICODE — AI Coding Agent");
+  useDocumentTitle("iCode AI — AI Coding Agent");
 
   return (
     <>

@@ -24,7 +24,7 @@ import { useDocumentTitle } from "../lib/route";
 import { cn } from "../lib/cn";
 
 export function AdminLogin() {
-  useDocumentTitle("Admin sign in — ICODE");
+  useDocumentTitle("Admin sign in — iCode AI");
   const reduced = useReducedMotion();
   const navigate = useNavigate();
 
@@ -50,9 +50,9 @@ export function AdminLogin() {
     } catch (err) {
       clearAdminToken();
       if (err instanceof UnauthorizedError) {
-        setError("That token was not accepted. Only the ICODE admin can sign in.");
+        setError("That token was not accepted. Only the iCode AI administrator can sign in.");
       } else {
-        setError("Could not reach the ICODE control server. Try again in a moment.");
+        setError("Could not reach the iCode control server. Try again in a moment.");
       }
       setBusy(false);
     }
@@ -75,7 +75,7 @@ export function AdminLogin() {
           </Reveal>
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
-              This area is for the ICODE administrator only. Enter your admin token to manage
+              This area is for the iCode AI administrator only. Enter your admin token to manage
               users, payments, and passcodes.
             </p>
           </Reveal>
@@ -186,7 +186,7 @@ export function AdminLogin() {
                 className="inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-accent-400"
               >
                 <ArrowLeft className="size-4" aria-hidden />
-                Back to ICODE
+                Back to iCode AI
               </Link>
             </div>
           </div>

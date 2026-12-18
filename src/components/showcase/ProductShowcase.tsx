@@ -7,7 +7,7 @@ import { usePrefersReducedMotion } from "../../lib/hooks";
 
 const DEMO_LINES: ScriptLine[] = [
   { type: "typed", text: "icode" },
-  { type: "output", text: "ICODE — session started", accent: true },
+  { type: "output", text: "iCode AI — session started", accent: true },
   { type: "blank" },
   { type: "output", text: "What are you building today?" },
   { type: "typed", prompt: ">", text: "Build a React application", speed: 22 },
@@ -32,10 +32,10 @@ export function ProductShowcase() {
         <SectionHeading
           eyebrow="Product"
           title="Your terminal. Supercharged."
-          description="ICODE turns the terminal you already use into an interactive development partner — start a session, describe what you are building, and work together from first edit to shipped feature."
+          description="iCode AI turns the terminal you already use into an interactive development partner — start a session, describe what you are building, and work together from the first edit to a shipped feature."
         />
         <p className="mx-auto -mt-8 mb-12 max-w-xl text-center text-xs text-faint">
-          Interactive demonstration of the ICODE session UI.
+          Interactive demonstration of the iCode AI session UI.
         </p>
 
         <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">

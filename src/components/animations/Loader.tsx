@@ -35,7 +35,7 @@ export function Loader() {
           animate={{ opacity: 1, letterSpacing: "0.42em" }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
-          ICODE
+          iCode AI
           <span className="ml-1 inline-block h-[1em] w-[0.08em] translate-y-[0.12em] bg-accent-400 animate-blink" />
         </motion.div>
         <div className="flex items-center gap-3">

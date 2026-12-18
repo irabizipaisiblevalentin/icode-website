@@ -7,7 +7,7 @@ const HELP = [
   {
     icon: KeyRound,
     title: "Access & passcodes",
-    body: "When your trial ends, ICODE asks for a passcode. Passcodes are issued by your ICODE administrator after the payment process.",
+    body: "When your trial ends, iCode AI asks for a passcode. Passcodes are issued by your iCode AI administrator after the payment process.",
     to: "/documentation#passcode",
     cta: "See the passcode guide",
   },
@@ -28,7 +28,7 @@ const HELP = [
 ];
 
 export function Contact() {
-  useDocumentTitle("Contact — ICODE");
+  useDocumentTitle("Contact — iCode AI");
 
   return (
     <>
@@ -48,7 +48,7 @@ export function Contact() {
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
               Most questions are answered in the documentation. For access issues and
-              payments, your ICODE administrator is the person to reach.
+              payments, your iCode AI administrator is the person to reach.
             </p>
           </Reveal>
         </div>
@@ -92,11 +92,11 @@ export function Contact() {
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-dim">
                 Trial extensions, passcodes, and payment confirmation are handled by the
-                ICODE administrator responsible for your organization or account. The
-                ICODE website is English-only and does not store passcodes.
+                iCode AI administrator responsible for your organization or account. The
+                iCode AI website is English-only and does not store passcodes.
               </p>
               <p className="mt-3 font-mono text-xs text-faint">
-                ICODE is created by Irabizi Paisible Valentin.
+                iCode AI was created by Irabizi Paisible Valentin.
               </p>
             </div>
           </div>

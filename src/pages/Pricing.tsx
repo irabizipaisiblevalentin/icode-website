@@ -16,13 +16,13 @@ const STEPS = [
   },
   {
     icon: PlayCircle,
-    title: "Enter it in ICODE",
-    body: "When ICODE shows the access page after your trial, enter the passcode to continue using ICODE on that PC.",
+    title: "Enter it in iCode AI",
+    body: "When iCode AI shows the access page after your trial, enter the passcode to continue using iCode AI on that PC.",
   },
 ];
 
 export function Pricing() {
-  useDocumentTitle("Pricing — ICODE");
+  useDocumentTitle("Pricing — iCode AI");
 
   return (
     <>
@@ -42,7 +42,7 @@ export function Pricing() {
           <Reveal variant="rise" delay={0.12}>
             <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-dim sm:text-base">
               Every new installation gets a 3-week free trial. Continued access costs
-              1000 RWF — pay simply, and an administrator passcode unlocks ICODE.
+              1000 RWF — pay simply, and an administrator passcode unlocks iCode AI.
             </p>
           </Reveal>
         </div>
@@ -79,7 +79,7 @@ export function Pricing() {
         </Stagger>
 
         <Reveal variant="fade" className="mx-auto mt-10 max-w-xl text-center text-sm leading-relaxed text-faint">
-          The ICODE website provides this information only. It does not process
+          The iCode AI website provides this information only. It does not process
           payments, verify payment status, or store passcodes.
         </Reveal>
       </section>

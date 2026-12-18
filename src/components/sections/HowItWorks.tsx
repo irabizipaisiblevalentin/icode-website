@@ -19,7 +19,7 @@ export function HowItWorks() {
         <SectionHeading
           eyebrow="How it works"
           title="From install to shipped in four steps"
-          description="No setup maze. ICODE is designed so you go from your first command to real work in minutes."
+          description="No setup maze. iCode AI is designed so you go from your first command to real work in minutes."
         />
 
         <div ref={trackRef} className="relative">

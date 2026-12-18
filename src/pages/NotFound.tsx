@@ -4,7 +4,7 @@ import { useDocumentTitle } from "../lib/route";
 import { usePrefersReducedMotion } from "../lib/hooks";
 
 export function NotFound() {
-  useDocumentTitle("404 — ICODE");
+  useDocumentTitle("404 — iCode AI");
   const reduced = usePrefersReducedMotion();
 
   return (
@@ -48,7 +48,7 @@ export function NotFound() {
             to="/"
             className="group inline-flex h-12 items-center gap-2 rounded-xl bg-accent-500 px-7 font-semibold text-black shadow-[0_1px_0_rgba(255,255,255,.25)_inset,0_14px_40px_-10px_rgba(61,216,186,.6)] transition-all hover:-translate-y-0.5 hover:bg-accent-400"
           >
-            Return to ICODE
+            Return to iCode AI
           </Link>
         </motion.div>
       </div>

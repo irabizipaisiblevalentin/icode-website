@@ -18,7 +18,7 @@ export const websiteSchema: Record<string, unknown> = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "iCode AI",
-  alternateName: "ICODE",
+  alternateName: "iCode AI",
   url: SITE_URL,
   inLanguage: "en",
   publisher: { "@id": `${SITE_URL}/#organization` },
@@ -29,8 +29,10 @@ export const organizationSchema: Record<string, unknown> = {
   "@type": "Organization",
   "@id": `${SITE_URL}/#organization`,
   name: "iCode AI",
-  alternateName: "ICODE",
+  alternateName: "iCode AI",
   url: SITE_URL,
+  description:
+    "iCode AI is an AI coding agent built in Rwanda, helping developers build, debug, and refactor software through CLI, desktop, web, and access-control tools.",
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/logo-white.png`,
@@ -39,6 +41,14 @@ export const organizationSchema: Record<string, unknown> = {
     "@type": "Person",
     name: "Irabizi Paisible Valentin",
   },
+  sameAs: [
+    "https://github.com/icode-agent",
+    "https://github.com/irabizipaisiblevalentin/icode-website",
+    "https://github.com/irabizipaisiblevalentin/icode-cli",
+    "https://github.com/irabizipaisiblevalentin/icode",
+    "https://github.com/irabizipaisiblevalentin/icode-desktop",
+    "https://github.com/irabizipaisiblevalentin/icode-editor",
+  ],
 }
 
 export const softwareApplicationSchema: Record<string, unknown> = {
@@ -46,7 +56,7 @@ export const softwareApplicationSchema: Record<string, unknown> = {
   "@type": "SoftwareApplication",
   "@id": `${SITE_URL}/#software`,
   name: "iCode AI",
-  alternateName: "ICODE",
+  alternateName: "iCode AI",
   applicationCategory: "DeveloperApplication",
   description:
     "An AI-powered coding agent built in Rwanda that helps developers build, debug, and refactor code from the terminal, desktop app, and web access page.",
