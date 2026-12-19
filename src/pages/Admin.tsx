@@ -56,6 +56,7 @@ import {
   type PaymentRequest,
   type TrialRecord,
   type UserRecord,
+  type AccountUserRecord,
   parseDbDate,
 } from "../lib/control";
 
@@ -95,6 +96,7 @@ export function Admin() {
   const [passcodes, setPasscodes] = useState<PasscodeRecord[]>([]);
   const [trials, setTrials] = useState<TrialRecord[]>([]);
   const [users, setUsers] = useState<UserRecord[]>([]);
+  const [accountUsers, setAccountUsers] = useState<AccountUserRecord[]>([]);
   const [audit, setAudit] = useState<AuditEntry[]>([]);
 
   const [loading, setLoading] = useState<Partial<Record<TabId, boolean>>>({});
@@ -188,8 +190,9 @@ export function Admin() {
   const loadUsers = useCallback(async () => {
     setLoading((l) => ({ ...l, users: true }));
     try {
-      const d = await adminApi.users();
+      const [d, a] = await Promise.all([adminApi.users(), adminApi.accounts()]);
       setUsers(d.users);
+      setAccountUsers(a.users);
     } catch (err) {
       handleFail(err);
     } finally {
@@ -445,6 +448,7 @@ export function Admin() {
                 {tab === "users" && (
                   <UsersPanel
                     users={users}
+                    accountUsers={accountUsers}
                     loading={loading.users}
                     onBlock={(u) => blockUser(u)}
                     onUnblock={(u) => void unblockUser(u)}
@@ -990,11 +994,13 @@ function usageLabel(seconds: number): string {
 
 function UsersPanel({
   users,
+  accountUsers,
   loading,
   onBlock,
   onUnblock,
 }: {
   users: UserRecord[];
+  accountUsers: AccountUserRecord[];
   loading?: boolean;
   onBlock: (u: UserRecord) => void;
   onUnblock: (u: UserRecord) => Promise<void> | void;
@@ -1023,8 +1029,6 @@ function UsersPanel({
   const now = Date.now();
   const total = users.length;
   const online = users.filter((u) => !u.blocked && parseDbDate(u.last_seen_at) > now - ONLINE_MS).length;
-  const recent = users.filter((u) => !u.blocked && parseDbDate(u.last_seen_at) > now - ACTIVE_MS).length;
-  const blocked = users.filter((u) => u.blocked).length;
 
   const filters: { id: UserStatusId | "all"; label: string }[] = [
     { id: "all", label: "All" },
@@ -1037,10 +1041,67 @@ function UsersPanel({
   return (
     <>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Total users" value={total} tone="accent" />
+        <Stat label="Account signups" value={accountUsers.length} tone="accent" />
+        <Stat label="Active plans" value={accountUsers.filter((u) => !!u.entitlement_active).length} tone="accent" />
+        <Stat label="Device installs" value={total} />
         <Stat label="Online now" value={online} tone="accent" />
-        <Stat label="Active (24h)" value={recent} />
-        <Stat label="Blocked" value={blocked} tone="danger" />
+      </div>
+
+      <div className={CARD}>
+        <div>
+          <h2 className="text-[15px] font-semibold tracking-tight text-fg">Account users</h2>
+          <p className="mt-0.5 text-xs text-faint">
+            People who signed up / signed in from the iCode desktop app. Credentials are stored in the backend database.
+          </p>
+        </div>
+        <div className="mt-4">
+          {loading && accountUsers.length === 0 ? (
+            <Spinner label="Loading account users…" />
+          ) : accountUsers.length === 0 ? (
+            <EmptyState message="No account signups yet" />
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[980px] border-collapse">
+                <thead>
+                  <tr className="border-b border-edge">
+                    <th className={TH}>Name</th>
+                    <th className={TH}>Email</th>
+                    <th className={TH}>Phone</th>
+                    <th className={TH}>Plan</th>
+                    <th className={TH}>Status</th>
+                    <th className={TH}>Expires</th>
+                    <th className={TH}>Devices</th>
+                    <th className={TH}>Created</th>
+                    <th className={TH}>Last seen</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {accountUsers.map((u) => {
+                    const active = !!u.entitlement_active;
+                    return (
+                      <tr key={u.id} className="border-b border-edge/60 transition-colors hover:bg-white/[0.02]">
+                        <td className={TD}>
+                          <div className="font-medium text-fg">{u.name || "-"}</div>
+                          <div className="mt-0.5 text-[11px] text-faint">{u.username || u.id.slice(0, 8)}</div>
+                        </td>
+                        <td className={TD}>{u.email}</td>
+                        <td className={TD}>{u.phone || "-"}</td>
+                        <td className={TD}>{u.plan_name || u.plan_id || "-"}</td>
+                        <td className={TD}>
+                          {active ? <Badge status="approved">Active</Badge> : <Badge status="pending">{u.entitlement_status || "inactive"}</Badge>}
+                        </td>
+                        <td className={TD}>{formatDate(u.entitlement_expires_at || undefined)}</td>
+                        <td className={cn(TD, "font-mono")}>{u.devices_count ?? 0}</td>
+                        <td className={TD}>{formatDate(u.created_at)}</td>
+                        <td className={TD}>{formatDate(u.last_seen_at || undefined)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
       </div>
       <div className={CARD}>
         <div className="flex flex-wrap items-center justify-between gap-3">

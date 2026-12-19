@@ -35,6 +35,23 @@ export interface TrialRecord {
   blocked?: boolean;
 }
 
+
+export interface AccountUserRecord {
+  id: string;
+  name: string;
+  username?: string | null;
+  email: string;
+  phone: string;
+  blocked: number | boolean;
+  created_at: string;
+  plan_id?: string | null;
+  plan_name?: string | null;
+  entitlement_status?: string | null;
+  entitlement_expires_at?: string | null;
+  entitlement_active?: number | boolean;
+  devices_count?: number;
+  last_seen_at?: string | null;
+}
 export interface AuditEntry {
   timestamp: string;
   action: string;
@@ -254,6 +271,8 @@ export const adminApi = {
     base<{ ok: boolean; message?: string }>(`/v1/admin/passcodes/${id}/reactivate`, { method: "POST" }, true),
   trials: () => base<{ trials: TrialRecord[] }>("/v1/admin/trials", {}, true),
   users: () => base<{ users: UserRecord[] }>("/v1/admin/users", {}, true),
+
+  accounts: () => base<{ users: AccountUserRecord[] }>("/v1/admin/accounts", {}, true),
   blockInstall: (id: string, reason?: string) =>
     base<{ ok: boolean; message?: string }>(`/v1/admin/installs/${id}`, {
       method: "PATCH",
