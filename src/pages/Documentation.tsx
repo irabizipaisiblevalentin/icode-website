@@ -29,7 +29,7 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          For the full account, plan and payment flow, download iCode Desktop v0.2.0 or
+          For the full account, plan and payment flow, download iCode Desktop v0.2.1 or
           later and sign up in the app. The terminal CLI below remains available for
           command-line use and needs Node.js (which includes npm).
         </p>
@@ -55,7 +55,7 @@ const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          iCode Desktop v0.2.0 or later lets you choose a plan after you create your
+          iCode Desktop v0.2.1 or later lets you choose a plan after you create your
           account. The free trial is <strong>3 weeks (21 days)</strong>, and it is selected
           inside the app — it is no longer granted automatically at signup.
         </p>

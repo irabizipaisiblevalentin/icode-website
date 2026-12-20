@@ -24,7 +24,7 @@ export function Access() {
           </Reveal>
           <Reveal variant="rise" delay={0.1}>
             <p className="mx-auto mt-6 max-w-2xl text-balance text-[15px] leading-7 text-dim sm:text-base">
-              iCode Desktop v0.2.0 or later includes in-app accounts, plans and payments.
+              iCode Desktop v0.2.1 or later includes in-app accounts, plans and payments.
               The old passcode, bank transfer and Google Form activation flow is no longer
               the primary path — create your account in the app and iCode activates
               automatically when payment is confirmed.

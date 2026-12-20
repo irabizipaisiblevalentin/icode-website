@@ -14,7 +14,7 @@ const PROJECT_LINKS = [
   { label: "GitHub organization", href: "https://github.com/icode-agent" },
   { label: "Website source", href: "https://github.com/irabizipaisiblevalentin/icode-website" },
   { label: "CLI source", href: "https://github.com/irabizipaisiblevalentin/icode-cli" },
-  { label: "Desktop releases", href: "https://github.com/irabizipaisiblevalentin/icode-desktop/releases/tag/v0.2.0" },
+  { label: "Desktop releases", href: "https://github.com/irabizipaisiblevalentin/icode-desktop/releases/tag/v0.2.1" },
   { label: "Control server", href: "https://github.com/irabizipaisiblevalentin/icode" },
   { label: "Editor (experiment)", href: "https://github.com/irabizipaisiblevalentin/icode-editor" },
 ] as const;

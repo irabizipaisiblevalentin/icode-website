@@ -13,25 +13,25 @@ export interface ReleaseInfo {
 }
 
 // The desktop app ships its builds from its own release repo. Pin the site to
-// the published v0.2.0 release so a later tag cannot change the download list.
+// the published v0.2.1 release so a later tag cannot change the download list.
 export const RELEASE_REPO = "irabizipaisiblevalentin/icode-desktop"
-export const RELEASE_TAG = "v0.2.0"
+export const RELEASE_TAG = "v0.2.1"
 export const RELEASES_URL = `https://github.com/${RELEASE_REPO}/releases/tag/${RELEASE_TAG}`
 const API_URL = `https://api.github.com/repos/${RELEASE_REPO}/releases/tags/${RELEASE_TAG}`
 
 const RELEASE_DOWNLOAD_BASE = `https://github.com/${RELEASE_REPO}/releases/download/${RELEASE_TAG}`
 
 // Shown when the GitHub API is unavailable so the published assets remain reachable.
-// Sizes match the verified files in the published v0.2.0 release.
+// Sizes match the verified files in the published v0.2.1 release.
 export const FALLBACK_ASSETS: ReleaseAsset[] = [
-  { name: "icode-0.2.0-amd64.deb", size: 139582168, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-amd64.deb` },
-  { name: "icode-0.2.0-x86_64.AppImage", size: 194605032, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-x86_64.AppImage` },
-  { name: "icode-0.2.0-arm64.AppImage", size: 192672944, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-arm64.AppImage` },
-  { name: "icode-0.2.0-x64.tar.gz", size: 191733617, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.0-x64.tar.gz` },
-  { name: "iCode-0.2.0-x64.zip", size: 178356937, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-x64.zip` },
-  { name: "iCode-0.2.0-arm64.zip", size: 174365109, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-arm64.zip` },
-  { name: "iCode-0.2.0-win32-x64.zip", size: 148424153, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-win32-x64.zip` },
-  { name: "iCode-0.2.0-win32-arm64.zip", size: 145328286, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.0-win32-arm64.zip` },
+  { name: "icode-0.2.1-amd64.deb", size: 140458624, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.1-amd64.deb` },
+  { name: "icode-0.2.1-x86_64.AppImage", size: 166387553, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.1-x86_64.AppImage` },
+  { name: "icode-0.2.1-arm64.AppImage", size: 156320944, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.1-arm64.AppImage` },
+  { name: "icode-0.2.1-x64.tar.gz", size: 191766484, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/icode-0.2.1-x64.tar.gz` },
+  { name: "iCode-0.2.1-x64.zip", size: 178383117, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.1-x64.zip` },
+  { name: "iCode-0.2.1-arm64.zip", size: 174391289, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.1-arm64.zip` },
+  { name: "iCode-0.2.1-win32-x64.zip", size: 148450333, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.1-win32-x64.zip` },
+  { name: "iCode-0.2.1-win32-arm64.zip", size: 145354466, browser_download_url: `${RELEASE_DOWNLOAD_BASE}/iCode-0.2.1-win32-arm64.zip` },
 ]
 
 export async function fetchDesktopRelease(): Promise<ReleaseInfo | null> {

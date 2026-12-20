@@ -66,7 +66,7 @@ const FAQS = [
   },
   {
     q: "The command works, but I see an access notice.",
-    a: "Use iCode Desktop v0.2.0 or later: sign up, choose a plan and activate in the app. Older CLI installs may still show the legacy passcode prompt.",
+    a: "Use iCode Desktop v0.2.1 or later: sign up, choose a plan and activate in the app. Older CLI installs may still show the legacy passcode prompt.",
   },
 ];
 
