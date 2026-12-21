@@ -220,8 +220,8 @@ export function DownloadSection({ className }: { className?: string }) {
           title="Download iCode Desktop"
           description={
             version
-              ? `Native builds for Windows, macOS, Linux and ChromeOS. Version ${version} — Windows ships as portable zips; the engine and the free models router are built in.`
-              : "Native builds for Windows, macOS, Linux and ChromeOS — Windows ships as portable zips; the engine and the free models router are built in."
+              ? `Native builds for Windows, macOS, Linux and ChromeOS. Version ${version} (new) — Windows includes setup installers (.exe) and portable zips; the engine and the free models router are built in.`
+              : "Native builds for Windows, macOS, Linux and ChromeOS (new) — Windows includes setup installers (.exe) and portable zips; the engine and the free models router are built in."
           }
         />
 
@@ -280,7 +280,7 @@ export function DownloadSection({ className }: { className?: string }) {
                           <PlatformCard
                             key={file.asset.name}
                             asset={file.asset}
-                            note={`${ARCH_LABEL[file.arch]} · Windows 10 and 11${file.arch === "arm64" ? " on ARM" : ""} · ${portable ? "Portable zip — extract and run iCode.exe" : "User or system installer"}`}
+                            note={`${ARCH_LABEL[file.arch]} · Windows 10 and 11${file.arch === "arm64" ? " on ARM" : ""} · ${portable ? "Portable zip — extract and run iCode.exe" : "Setup installer (.exe)"}`}
                           />
                         )
                       })}
@@ -291,10 +291,10 @@ export function DownloadSection({ className }: { className?: string }) {
                           then <span className="font-mono text-dim">Run anyway</span>.
                         </p>
                       ) : null}
-                      {group.windows.every((file) => file.asset.name.toLowerCase().endsWith(".zip")) ? (
+                      {group.windows.some((file) => file.asset.name.toLowerCase().endsWith(".zip")) ? (
                         <p className="max-w-2xl text-sm leading-relaxed text-faint">
-                          Windows builds are portable zips. Extract the folder and run{" "}
-                          <span className="font-mono text-dim">iCode.exe</span> — no installer is required.
+                          Prefer the setup installer for normal use. Portable zip builds are also available — extract and run{" "}
+                          <span className="font-mono text-dim">iCode.exe</span>.
                         </p>
                       ) : null}
                     </div>
