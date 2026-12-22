@@ -52,6 +52,76 @@ export interface AccountUserRecord {
   devices_count?: number;
   last_seen_at?: string | null;
 }
+
+export interface PlanRecord {
+  id: string;
+  name: string;
+  amountRwf: number;
+  durationDays: number;
+  description: string;
+  active?: boolean;
+}
+
+export interface PaidUserRecord {
+  userId: string;
+  name: string;
+  email: string;
+  phone: string;
+  totalPaidRwf: number;
+  paymentsCount: number;
+  lastPaidAt?: string | null;
+  lastPlanId?: string | null;
+}
+
+export interface BillingPaymentRecord {
+  id: string;
+  user_id: string;
+  user_name?: string;
+  user_email?: string;
+  user_phone?: string;
+  plan_id: string;
+  method: string;
+  amount_rwf: number;
+  phone?: string | null;
+  status: string;
+  provider?: string | null;
+  provider_id?: string | null;
+  checkout_url?: string | null;
+  error?: string | null;
+  created_at: string;
+  updated_at: string;
+  completed_at?: string | null;
+}
+
+export interface BillingSummary {
+  totalIncomeRwf: number;
+  successfulPayments: number;
+  failedPayments: number;
+  pendingPayments: number;
+  paidUsersCount: number;
+  paidUsers: PaidUserRecord[];
+  payments: BillingPaymentRecord[];
+}
+
+export interface PaymentConfigAdmin {
+  besoft: { enabled: boolean; apiBaseUrl: string; apiKey: {configured:boolean;preview:string}; apiSecret:{configured:boolean;preview:string}; collectionMethod:string; disbursementMethod:string; receivingPhone:string; timeoutMs:number };
+  nardopay: { enabled: boolean; apiUrl: string; apiKey: {configured:boolean;preview:string}; statusUrl:string; timeoutMs:number };
+  webhookSecret: {configured:boolean;preview:string};
+}
+
+export interface ModelRecord {
+  id: string;
+  label: string;
+  provider: "opencode" | "nvidia" | "openrouter" | "other";
+  enabled: boolean;
+  requiresApiKey?: boolean;
+  apiKeyEnv?: string;
+  apiKey?: {configured:boolean;preview:string} | string;
+  hasApiKey?: boolean;
+  note?: string;
+}
+export interface ModelPolicyRecord { defaultModel: string; fallbackOrder: string[]; displayModels: string[]; autoSwitchOnLimit: boolean; }
+
 export interface AuditEntry {
   timestamp: string;
   action: string;
@@ -234,6 +304,13 @@ export const userApi = {
 
 export const adminApi = {
   stats: () => base<AdminStats>("/v1/admin/dashboard/stats", {}, true),
+  billingSummary: () => base<BillingSummary>("/v1/admin/billing/summary", {}, true),
+  plans: () => base<{ plans: PlanRecord[] }>("/v1/admin/plans", {}, true),
+  savePlans: (plans: PlanRecord[]) => base<{ ok: boolean; plans: PlanRecord[] }>("/v1/admin/plans", { method: "PUT", body: { plans } }, true),
+  paymentConfig: () => base<PaymentConfigAdmin>("/v1/admin/payment-config", {}, true),
+  savePaymentConfig: (body: any) => base<{ ok: boolean; config: PaymentConfigAdmin }>("/v1/admin/payment-config", { method: "PUT", body }, true),
+  models: () => base<{ models: ModelRecord[]; policy: ModelPolicyRecord }>("/v1/admin/models", {}, true),
+  saveModels: (body: any) => base<{ ok: boolean; models: ModelRecord[]; policy: ModelPolicyRecord }>("/v1/admin/models", { method: "PUT", body }, true),
   requests: () =>
     base<{ requests: PaymentRequest[] }>("/v1/admin/payment-requests", {}, true),
   approve: (id: string, verifiedBy: string) =>

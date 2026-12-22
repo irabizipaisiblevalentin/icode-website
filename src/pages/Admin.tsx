@@ -57,18 +57,25 @@ import {
   type TrialRecord,
   type UserRecord,
   type AccountUserRecord,
+  type BillingSummary,
+  type PlanRecord,
+  type PaymentConfigAdmin,
+  type ModelRecord,
+  type ModelPolicyRecord,
   parseDbDate,
 } from "../lib/control";
 
-type TabId = "dashboard" | "requests" | "passcodes" | "users" | "trials" | "tools" | "audit";
+type TabId = "dashboard" | "billing" | "requests" | "passcodes" | "users" | "trials" | "tools" | "control" | "audit";
 
 const TABS: { id: TabId; label: string; icon: typeof KeyRound }[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "requests", label: "Requests", icon: CreditCard },
-  { id: "passcodes", label: "Passcodes", icon: KeyRound },
+  { id: "billing", label: "Billing", icon: CreditCard },
+  { id: "requests", label: "Requests", icon: KeyRound },
+  { id: "passcodes", label: "Passcodes", icon: ShieldCheck },
   { id: "users", label: "Users", icon: Users },
   { id: "trials", label: "Trials", icon: FlaskConical },
   { id: "tools", label: "Tools", icon: Wrench },
+  { id: "control", label: "Control", icon: Wrench },
   { id: "audit", label: "Audit Log", icon: ScrollText },
 ];
 
@@ -92,6 +99,11 @@ export function Admin() {
   const [tab, setTab] = useState<TabId>("dashboard");
 
   const [stats, setStats] = useState<AdminStats | null>(null);
+  const [billing, setBilling] = useState<BillingSummary | null>(null);
+  const [plans, setPlans] = useState<PlanRecord[]>([]);
+  const [paymentConfig, setPaymentConfig] = useState<PaymentConfigAdmin | null>(null);
+  const [models, setModels] = useState<ModelRecord[]>([]);
+  const [modelPolicy, setModelPolicy] = useState<ModelPolicyRecord | null>(null);
   const [requests, setRequests] = useState<PaymentRequest[]>([]);
   const [passcodes, setPasscodes] = useState<PasscodeRecord[]>([]);
   const [trials, setTrials] = useState<TrialRecord[]>([]);
@@ -136,6 +148,33 @@ export function Admin() {
       handleFail(err);
     } finally {
       setLoading((l) => ({ ...l, dashboard: false }));
+    }
+  }, [handleFail]);
+
+  const loadBilling = useCallback(async () => {
+    setLoading((l) => ({ ...l, billing: true }));
+    try {
+      const b = await adminApi.billingSummary();
+      setBilling(b);
+    } catch (err) {
+      handleFail(err);
+    } finally {
+      setLoading((l) => ({ ...l, billing: false }));
+    }
+  }, [handleFail]);
+
+  const loadControl = useCallback(async () => {
+    setLoading((l) => ({ ...l, control: true }));
+    try {
+      const [p, pc, m] = await Promise.all([adminApi.plans(), adminApi.paymentConfig(), adminApi.models()]);
+      setPlans(p.plans || []);
+      setPaymentConfig(pc);
+      setModels(m.models || []);
+      setModelPolicy(m.policy);
+    } catch (err) {
+      handleFail(err);
+    } finally {
+      setLoading((l) => ({ ...l, control: false }));
     }
   }, [handleFail]);
 
@@ -212,13 +251,15 @@ export function Admin() {
   }, [token, loadStats, loadRequests]);
 
   useEffect(() => {
-    if (tab === "dashboard") void loadStats();
+    if (tab === "dashboard") { void loadStats(); void loadBilling(); }
+    if (tab === "billing") void loadBilling();
     if (tab === "requests") void loadRequests();
     if (tab === "passcodes") void loadPasscodes();
     if (tab === "users") void loadUsers();
     if (tab === "trials") void loadTrials();
+    if (tab === "control") void loadControl();
     if (tab === "audit") void loadAudit();
-  }, [tab, loadStats, loadRequests, loadPasscodes, loadUsers, loadTrials, loadAudit]);
+  }, [tab, loadStats, loadBilling, loadControl, loadRequests, loadPasscodes, loadUsers, loadTrials, loadAudit]);
 
   const askConfirm = (c: ConfirmState) => setConfirm(c);
   const closeConfirm = () => {
@@ -417,7 +458,8 @@ export function Admin() {
               >
                 {tab === "dashboard" && (
                   <>
-                    <StatsGrid stats={stats} loading={loading.dashboard} />
+                    <StatsGrid stats={stats} billing={billing} loading={loading.dashboard} />
+                    <BillingPanel billing={billing} loading={loading.billing} onRefresh={() => void loadBilling()} />
                     <RequestsPanel
                       requests={requests}
                       loading={loading.requests}
@@ -427,6 +469,9 @@ export function Admin() {
                       onReject={reject}
                     />
                   </>
+                )}
+                {tab === "billing" && (
+                  <BillingPanel billing={billing} loading={loading.billing} onRefresh={() => void loadBilling()} />
                 )}
                 {tab === "requests" && (
                   <RequestsPanel
@@ -456,10 +501,25 @@ export function Admin() {
                 )}
                 {tab === "trials" && <TrialsPanel trials={trials} loading={loading.trials} />}
                 {tab === "tools" && (
-                  <ToolsPanel
-                    handleFail={handleFail}
+                  <div className="space-y-5">
+                    <GenerateCard handleFail={handleFail} toast={toast} />
+                    <IssueCard handleFail={handleFail} toast={toast} onIssued={refreshCore} />
+                  </div>
+                )}
+                {tab === "control" && (
+                  <ControlPanel
+                    plans={plans}
+                    setPlans={setPlans}
+                    paymentConfig={paymentConfig}
+                    setPaymentConfig={setPaymentConfig}
+                    models={models}
+                    setModels={setModels}
+                    modelPolicy={modelPolicy}
+                    setModelPolicy={setModelPolicy}
+                    loading={loading.control}
                     toast={toast}
-                    onIssued={() => void loadPasscodes()}
+                    handleFail={handleFail}
+                    reload={loadControl}
                   />
                 )}
                 {tab === "audit" && <AuditPanel entries={audit} loading={loading.audit} />}
@@ -518,15 +578,243 @@ export function Admin() {
   );
 }
 
-function StatsGrid({ stats, loading }: { stats: AdminStats | null; loading?: boolean }) {
+
+function BillingPanel({ billing, loading, onRefresh }: { billing: BillingSummary | null; loading?: boolean; onRefresh: () => void }) {
+  return (
+    <div className="space-y-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <Stat label="Paid income (RWF)" value={billing?.totalIncomeRwf ?? 0} tone="accent" />
+        <Stat label="Paid users" value={billing?.paidUsersCount ?? 0} tone="accent" />
+        <Stat label="Successful payments" value={billing?.successfulPayments ?? 0} />
+        <Stat label="Failed/pending" value={(billing?.failedPayments ?? 0) + (billing?.pendingPayments ?? 0)} tone="warn" />
+      </div>
+
+      <div className={CARD}>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-[15px] font-semibold tracking-tight text-fg">Paid users</h2>
+            <p className="mt-0.5 text-xs text-faint">People who completed payment (from in-app billing sessions).</p>
+          </div>
+          <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={onRefresh}>Refresh</button>
+        </div>
+        <div className="mt-4">
+          {loading && !billing ? <Spinner label="Loading billing..." /> : !billing?.paidUsers?.length ? <EmptyState message="No paid users yet" /> : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[760px] border-collapse">
+                <thead><tr className="border-b border-edge">
+                  <th className={TH}>Name</th><th className={TH}>Email</th><th className={TH}>Phone</th><th className={TH}>Total paid (RWF)</th><th className={TH}>Payments</th><th className={TH}>Last paid</th><th className={TH}>Last plan</th>
+                </tr></thead>
+                <tbody>
+                  {billing.paidUsers.map((u) => (
+                    <tr key={u.userId} className="border-b border-edge/60">
+                      <td className={TD}>{u.name || "-"}</td>
+                      <td className={TD}>{u.email || "-"}</td>
+                      <td className={TD}>{u.phone || "-"}</td>
+                      <td className={cn(TD, "font-mono text-fg")}>{u.totalPaidRwf}</td>
+                      <td className={cn(TD, "font-mono")}>{u.paymentsCount}</td>
+                      <td className={TD}>{formatDateTime(u.lastPaidAt || undefined)}</td>
+                      <td className={TD}>{u.lastPlanId || "-"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className={CARD}>
+        <h2 className="text-[15px] font-semibold tracking-tight text-fg">Recent billing sessions</h2>
+        <p className="mt-0.5 text-xs text-faint">All in-app payment attempts (MoMo/NardoPay/trial). Use this to debug failures.</p>
+        <div className="mt-4">
+          {!billing?.payments?.length ? <EmptyState message="No billing sessions yet" /> : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[980px] border-collapse">
+                <thead><tr className="border-b border-edge">
+                  <th className={TH}>Date</th><th className={TH}>User</th><th className={TH}>Plan</th><th className={TH}>Method</th><th className={TH}>Amount</th><th className={TH}>Status</th><th className={TH}>Provider</th><th className={TH}>Error</th>
+                </tr></thead>
+                <tbody>
+                  {billing.payments.slice(0, 100).map((p) => (
+                    <tr key={p.id} className="border-b border-edge/60">
+                      <td className={TD}>{formatDateTime(p.created_at)}</td>
+                      <td className={TD}><div className="flex flex-col"><span className="text-fg">{p.user_name || p.user_id}</span><span className="text-[11px] text-faint">{p.user_email || p.user_phone || ""}</span></div></td>
+                      <td className={TD}>{p.plan_id}</td>
+                      <td className={TD}>{p.method}</td>
+                      <td className={cn(TD, "font-mono")}>{p.amount_rwf}</td>
+                      <td className={TD}><Badge status={p.status === "SUCCEEDED" ? "APPROVED" : p.status === "FAILED" ? "REJECTED" : "PENDING"}>{p.status}</Badge></td>
+                      <td className={TD}>{p.provider || "-"}</td>
+                      <td className={cn(TD, "max-w-[280px] truncate")} title={p.error || ""}>{p.error || "-"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ControlPanel(props: {
+  plans: PlanRecord[]; setPlans: (v: PlanRecord[]) => void;
+  paymentConfig: PaymentConfigAdmin | null; setPaymentConfig: (v: PaymentConfigAdmin | null) => void;
+  models: ModelRecord[]; setModels: (v: ModelRecord[]) => void;
+  modelPolicy: ModelPolicyRecord | null; setModelPolicy: (v: ModelPolicyRecord | null) => void;
+  loading?: boolean; toast: (m: string, k?: any) => void; handleFail: (e: unknown) => void; reload: () => Promise<void>;
+}) {
+  const { plans, setPlans, paymentConfig, setPaymentConfig, models, setModels, modelPolicy, setModelPolicy, loading, toast, handleFail, reload } = props;
+  const [saving, setSaving] = useState<string | null>(null);
+  const [besoftKey, setBesoftKey] = useState("");
+  const [besoftSecret, setBesoftSecret] = useState("");
+  const [nardoKey, setNardoKey] = useState("");
+  const [webhookSecret, setWebhookSecret] = useState("");
+
+  const savePlans = async () => {
+    setSaving("plans");
+    try { const r = await adminApi.savePlans(plans); setPlans(r.plans); toast("Plans saved. Desktop will see changes on next config fetch.", "success"); }
+    catch (e) { handleFail(e); } finally { setSaving(null); }
+  };
+  const savePayment = async () => {
+    if (!paymentConfig) return;
+    setSaving("payment");
+    try {
+      const body: any = { ...paymentConfig, besoft: { ...paymentConfig.besoft, apiKey: besoftKey || "__UNCHANGED__", apiSecret: besoftSecret || "__UNCHANGED__" }, nardopay: { ...paymentConfig.nardopay, apiKey: nardoKey || "__UNCHANGED__" }, webhookSecret: webhookSecret || "__UNCHANGED__" };
+      const r = await adminApi.savePaymentConfig(body);
+      setPaymentConfig(r.config); setBesoftKey(""); setBesoftSecret(""); setNardoKey(""); setWebhookSecret("");
+      toast("Payment config saved (no rebuild needed).", "success");
+    } catch (e) { handleFail(e); } finally { setSaving(null); }
+  };
+  const saveModels = async () => {
+    if (!modelPolicy) return;
+    setSaving("models");
+    try {
+      const body = { models: models.map(m => ({ ...m, apiKey: typeof m.apiKey === "string" ? m.apiKey : "__UNCHANGED__" })), policy: modelPolicy };
+      const r = await adminApi.saveModels(body);
+      setModels(r.models as any); setModelPolicy(r.policy); toast("Model config saved. Desktop will apply on next config fetch.", "success");
+    } catch (e) { handleFail(e); } finally { setSaving(null); }
+  };
+
+  const updatePlan = (i: number, patch: Partial<PlanRecord>) => setPlans(plans.map((p, idx) => idx === i ? { ...p, ...patch } : p));
+  const updateModel = (i: number, patch: Partial<ModelRecord>) => setModels(models.map((m, idx) => idx === i ? { ...m, ...patch } : m));
+
+  return (
+    <div className="space-y-5">
+      <div className={CARD}>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-[15px] font-semibold tracking-tight text-fg">Subscription plans</h2>
+            <p className="mt-0.5 text-xs text-faint">Change prices/duration here. Apps read plans from server (no rebuild) once desktop uses remote config.</p>
+          </div>
+          <button type="button" className={cn(BTN_PRIMARY, BTN_SM)} disabled={saving==="plans"} onClick={() => void savePlans()}>{saving==="plans"?"Saving...":"Save plans"}</button>
+        </div>
+        {loading && !plans.length ? <div className="mt-4"><Spinner label="Loading plans..." /></div> : (
+          <div className="mt-4 space-y-3">
+            {plans.map((p, i) => (
+              <div key={p.id || i} className="grid grid-cols-1 gap-2 rounded-xl border border-edge bg-white/[0.02] p-3 sm:grid-cols-6">
+                <Field label="ID"><input className={INPUT_CLS} value={p.id} onChange={e=>updatePlan(i,{id:e.target.value})} /></Field>
+                <Field label="Name"><input className={INPUT_CLS} value={p.name} onChange={e=>updatePlan(i,{name:e.target.value})} /></Field>
+                <Field label="Amount RWF"><input className={INPUT_CLS} type="number" value={p.amountRwf} onChange={e=>updatePlan(i,{amountRwf:Number(e.target.value)})} /></Field>
+                <Field label="Days"><input className={INPUT_CLS} type="number" value={p.durationDays} onChange={e=>updatePlan(i,{durationDays:Number(e.target.value)})} /></Field>
+                <Field label="Description"><input className={INPUT_CLS} value={p.description} onChange={e=>updatePlan(i,{description:e.target.value})} /></Field>
+                <div className="flex items-end gap-2">
+                  <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={p.active !== false} onChange={e=>updatePlan(i,{active:e.target.checked})} /> Active</label>
+                </div>
+              </div>
+            ))}
+            <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>setPlans([...plans,{id:`plan_${Date.now()}`,name:"New plan",amountRwf:0,durationDays:30,description:"",active:true}])}>Add plan</button>
+          </div>
+        )}
+      </div>
+
+      <div className={CARD}>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-[15px] font-semibold tracking-tight text-fg">Payment providers (MoMo / NardoPay)</h2>
+            <p className="mt-0.5 text-xs text-faint">Fix timeouts/keys here without rebuilding desktop. Secrets are stored server-side and never shown back.</p>
+          </div>
+          <button type="button" className={cn(BTN_PRIMARY, BTN_SM)} disabled={saving==="payment" || !paymentConfig} onClick={() => void savePayment()}>{saving==="payment"?"Saving...":"Save payment config"}</button>
+        </div>
+        {!paymentConfig ? <div className="mt-4"><Spinner label="Loading payment config..." /></div> : (
+          <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
+            <div className="rounded-xl border border-edge bg-white/[0.02] p-4 space-y-3">
+              <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-fg">BeSoft MoMo</h3><label className="text-xs text-dim flex items-center gap-2"><input type="checkbox" checked={paymentConfig.besoft.enabled} onChange={e=>setPaymentConfig({...paymentConfig, besoft:{...paymentConfig.besoft, enabled:e.target.checked}})} /> Enabled</label></div>
+              <Field label="API base URL"><input className={INPUT_CLS} value={paymentConfig.besoft.apiBaseUrl} onChange={e=>setPaymentConfig({...paymentConfig, besoft:{...paymentConfig.besoft, apiBaseUrl:e.target.value}})} /></Field>
+              <Field label={`API key (${paymentConfig.besoft.apiKey.configured ? paymentConfig.besoft.apiKey.preview : "not set"})`}><input className={INPUT_CLS} value={besoftKey} onChange={e=>setBesoftKey(e.target.value)} placeholder="Leave blank to keep current" /></Field>
+              <Field label={`API secret (${paymentConfig.besoft.apiSecret.configured ? paymentConfig.besoft.apiSecret.preview : "not set"})`}><input className={INPUT_CLS} value={besoftSecret} onChange={e=>setBesoftSecret(e.target.value)} placeholder="Leave blank to keep current" /></Field>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Field label="Collection method"><input className={INPUT_CLS} value={paymentConfig.besoft.collectionMethod} onChange={e=>setPaymentConfig({...paymentConfig, besoft:{...paymentConfig.besoft, collectionMethod:e.target.value}})} /></Field>
+                <Field label="Disbursement method"><input className={INPUT_CLS} value={paymentConfig.besoft.disbursementMethod} onChange={e=>setPaymentConfig({...paymentConfig, besoft:{...paymentConfig.besoft, disbursementMethod:e.target.value}})} /></Field>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <Field label="Receiving phone (2507...)"><input className={INPUT_CLS} value={paymentConfig.besoft.receivingPhone} onChange={e=>setPaymentConfig({...paymentConfig, besoft:{...paymentConfig.besoft, receivingPhone:e.target.value}})} /></Field>
+                <Field label="Timeout ms"><input className={INPUT_CLS} type="number" value={paymentConfig.besoft.timeoutMs} onChange={e=>setPaymentConfig({...paymentConfig, besoft:{...paymentConfig.besoft, timeoutMs:Number(e.target.value)}})} /></Field>
+              </div>
+            </div>
+            <div className="rounded-xl border border-edge bg-white/[0.02] p-4 space-y-3">
+              <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-fg">NardoPay (cards/bank)</h3><label className="text-xs text-dim flex items-center gap-2"><input type="checkbox" checked={paymentConfig.nardopay.enabled} onChange={e=>setPaymentConfig({...paymentConfig, nardopay:{...paymentConfig.nardopay, enabled:e.target.checked}})} /> Enabled</label></div>
+              <Field label="Create payment URL"><input className={INPUT_CLS} value={paymentConfig.nardopay.apiUrl} onChange={e=>setPaymentConfig({...paymentConfig, nardopay:{...paymentConfig.nardopay, apiUrl:e.target.value}})} /></Field>
+              <Field label={`API key (${paymentConfig.nardopay.apiKey.configured ? paymentConfig.nardopay.apiKey.preview : "not set"})`}><input className={INPUT_CLS} value={nardoKey} onChange={e=>setNardoKey(e.target.value)} placeholder="Leave blank to keep current" /></Field>
+              <Field label="Status URL (optional, supports {id})"><input className={INPUT_CLS} value={paymentConfig.nardopay.statusUrl} onChange={e=>setPaymentConfig({...paymentConfig, nardopay:{...paymentConfig.nardopay, statusUrl:e.target.value}})} /></Field>
+              <Field label="Timeout ms"><input className={INPUT_CLS} type="number" value={paymentConfig.nardopay.timeoutMs} onChange={e=>setPaymentConfig({...paymentConfig, nardopay:{...paymentConfig.nardopay, timeoutMs:Number(e.target.value)}})} /></Field>
+              <Field label={`Webhook secret (${paymentConfig.webhookSecret.configured ? paymentConfig.webhookSecret.preview : "not set"})`}><input className={INPUT_CLS} value={webhookSecret} onChange={e=>setWebhookSecret(e.target.value)} placeholder="Leave blank to keep current" /></Field>
+              <p className="text-[11px] text-faint">If NardoPay times out, increase timeout and verify API URL/key here. This affects new payment attempts immediately.</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div className={CARD}>
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <h2 className="text-[15px] font-semibold tracking-tight text-fg">Models & fallback (desktop runtime)</h2>
+            <p className="mt-0.5 text-xs text-faint">Control which models appear and the fallback order. Desktop must fetch <code>/v1/app-config</code> to apply without rebuild.</p>
+          </div>
+          <div className="flex gap-2">
+            <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>void reload()}>Reload</button>
+            <button type="button" className={cn(BTN_PRIMARY, BTN_SM)} disabled={saving==="models" || !modelPolicy} onClick={() => void saveModels()}>{saving==="models"?"Saving...":"Save models"}</button>
+          </div>
+        </div>
+        {!modelPolicy ? <div className="mt-4"><Spinner label="Loading model config..." /></div> : (
+          <div className="mt-4 space-y-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <Field label="Default model"><select className={SELECT_CLS} value={modelPolicy.defaultModel} onChange={e=>setModelPolicy({...modelPolicy, defaultModel:e.target.value})}>{models.map(m=><option key={m.id} value={m.id}>{m.label} ({m.id})</option>)}</select></Field>
+              <Field label="Fallback order (comma-separated model IDs)"><input className={INPUT_CLS} value={modelPolicy.fallbackOrder.join(",")} onChange={e=>setModelPolicy({...modelPolicy, fallbackOrder:e.target.value.split(",").map(s=>s.trim()).filter(Boolean)})} /></Field>
+              <Field label="Displayed models (comma-separated model IDs)"><input className={INPUT_CLS} value={modelPolicy.displayModels.join(",")} onChange={e=>setModelPolicy({...modelPolicy, displayModels:e.target.value.split(",").map(s=>s.trim()).filter(Boolean)})} /></Field>
+            </div>
+            <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={modelPolicy.autoSwitchOnLimit !== false} onChange={e=>setModelPolicy({...modelPolicy, autoSwitchOnLimit:e.target.checked})} /> Auto-switch on rate/usage limit</label>
+            <div className="space-y-2">
+              {models.map((m, i) => (
+                <div key={m.id || i} className="grid grid-cols-1 gap-2 rounded-xl border border-edge bg-white/[0.02] p-3 sm:grid-cols-6">
+                  <Field label="Model ID"><input className={INPUT_CLS} value={m.id} onChange={e=>updateModel(i,{id:e.target.value})} /></Field>
+                  <Field label="Label"><input className={INPUT_CLS} value={m.label} onChange={e=>updateModel(i,{label:e.target.value})} /></Field>
+                  <Field label="Provider"><select className={SELECT_CLS} value={m.provider} onChange={e=>updateModel(i,{provider:e.target.value as any})}><option value="opencode">opencode</option><option value="nvidia">nvidia</option><option value="openrouter">openrouter</option><option value="other">other</option></select></Field>
+                  <Field label="API key env name"><input className={INPUT_CLS} value={m.apiKeyEnv || ""} onChange={e=>updateModel(i,{apiKeyEnv:e.target.value})} placeholder="NVIDIA_API_KEY" /></Field>
+                  <Field label={`Provider key (${typeof m.apiKey === "object" && m.apiKey?.configured ? m.apiKey.preview : "not set"})`}><input className={INPUT_CLS} value={typeof m.apiKey === "string" ? m.apiKey : ""} onChange={e=>updateModel(i,{apiKey:e.target.value})} placeholder="Leave blank to keep current" /></Field>
+                  <div className="flex items-end gap-3">
+                    <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={m.enabled !== false} onChange={e=>updateModel(i,{enabled:e.target.checked})} /> Enabled</label>
+                    <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={!!m.requiresApiKey} onChange={e=>updateModel(i,{requiresApiKey:e.target.checked})} /> Needs key</label>
+                  </div>
+                </div>
+              ))}
+              <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>setModels([...models,{id:"provider/model-id",label:"New model",provider:"other",enabled:true,requiresApiKey:false,apiKey:""} as any])}>Add model</button>
+            </div>
+            <p className="text-[11px] text-faint">Note: model API keys saved here are stored server-side. For NVIDIA, the desktop currently expects a local/env key per existing policy; exposing provider keys to desktop clients is a security decision—use only if you intentionally want server-distributed keys.</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+function StatsGrid({ stats, billing, loading }: { stats: AdminStats | null; billing: BillingSummary | null; loading?: boolean }) {
   if (loading && !stats) return <Spinner label="Loading statistics…" />;
   return (
     <>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <Stat label="Total requests" value={stats?.total ?? 0} />
-        <Stat label="Pending" value={stats?.pending ?? 0} tone="warn" />
-        <Stat label="Approved" value={stats?.approved ?? 0} tone="accent" />
-        <Stat label="Rejected" value={stats?.rejected ?? 0} tone="danger" />
+        <Stat label="Paid income (RWF)" value={billing?.totalIncomeRwf ?? 0} tone="accent" />
+        <Stat label="Paid users" value={billing?.paidUsersCount ?? 0} tone="accent" />
+        <Stat label="Successful payments" value={billing?.successfulPayments ?? 0} />
+        <Stat label="Pending requests" value={stats?.pending ?? 0} tone="warn" />
         <Stat label="Total users" value={stats?.total_users ?? 0} tone="accent" />
         <Stat label="Online now" value={stats?.online_users ?? 0} tone="accent" />
         <Stat label="Active passcodes" value={stats?.active_passcodes ?? 0} tone="accent" />
@@ -1312,20 +1600,6 @@ function CodeReveal({ code, expiresAt }: { code: string; expiresAt?: string }) {
   );
 }
 
-interface ToolsPanelProps {
-  handleFail: (err: unknown) => void;
-  toast: (message: string, kind?: ToastItem["kind"]) => void;
-  onIssued: () => void;
-}
-
-function ToolsPanel({ handleFail, toast, onIssued }: ToolsPanelProps) {
-  return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <GenerateCard handleFail={handleFail} toast={toast} />
-      <IssueCard handleFail={handleFail} toast={toast} onIssued={onIssued} />
-    </div>
-  );
-}
 
 function GenerateCard({
   handleFail,
