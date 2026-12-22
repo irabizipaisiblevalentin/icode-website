@@ -262,12 +262,29 @@ async function base<T>(path: string, opts: ApiOptions, withAuth: boolean): Promi
     const token = opts.token ?? getAdminToken();
     if (token) headers.Authorization = `Bearer ${token}`;
   }
-  const res = await fetch(API_BASE + path, {
-    method: opts.method ?? "GET",
-    headers,
-    body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
-    signal: opts.signal,
-  });
+  let res: Response;
+  try {
+    res = await fetch(API_BASE + path, {
+      method: opts.method ?? "GET",
+      headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+      signal: opts.signal,
+    });
+  } catch (err) {
+    // Render free instances can drop a connection during wake-up; retry once
+    // for configuration saves before surfacing a network error.
+    if (opts.method === "PUT" || opts.method === "POST") {
+      await new Promise((r) => setTimeout(r, 900));
+      res = await fetch(API_BASE + path, {
+        method: opts.method,
+        headers,
+        body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+        signal: opts.signal,
+      });
+    } else {
+      throw err;
+    }
+  }
   if (res.status === 401 && withAuth) throw new UnauthorizedError();
   let data: any = null;
   try {
