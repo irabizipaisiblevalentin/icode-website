@@ -310,6 +310,7 @@ export const adminApi = {
   paymentConfig: () => base<PaymentConfigAdmin>("/v1/admin/payment-config", {}, true),
   savePaymentConfig: (body: any) => base<{ ok: boolean; config: PaymentConfigAdmin }>("/v1/admin/payment-config", { method: "PUT", body }, true),
   models: () => base<{ models: ModelRecord[]; policy: ModelPolicyRecord }>("/v1/admin/models", {}, true),
+  modelCatalog: () => base<{ ok: boolean; models: {id:string;label:string;provider:string}[]; errors?: string[] }>("/v1/admin/models/catalog", {}, true),
   saveModels: (body: any) => base<{ ok: boolean; models: ModelRecord[]; policy: ModelPolicyRecord }>("/v1/admin/models", { method: "PUT", body }, true),
   requests: () =>
     base<{ requests: PaymentRequest[] }>("/v1/admin/payment-requests", {}, true),

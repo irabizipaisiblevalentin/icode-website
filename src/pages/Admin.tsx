@@ -133,7 +133,9 @@ export function Admin() {
         setTokenState("");
         toast("Your token is no longer valid. Please re-enter it.", "error");
       } else {
-        toast(err instanceof Error ? err.message : "Request failed", "error");
+        const msg = err instanceof Error ? err.message : "Request failed";
+        if (/failed to fetch/i.test(msg)) toast("Failed to reach control server (network/CORS/deploy). Confirm https://icode-s05p.onrender.com is up and retry.", "error");
+        else toast(msg, "error");
       }
     },
     [toast],
@@ -669,6 +671,19 @@ function ControlPanel(props: {
   const [besoftSecret, setBesoftSecret] = useState("");
   const [nardoKey, setNardoKey] = useState("");
   const [webhookSecret, setWebhookSecret] = useState("");
+  const [catalog, setCatalog] = useState<{id:string;label:string;provider:string}[]>([]);
+  const [catalogBusy, setCatalogBusy] = useState(false);
+  const [catalogQuery, setCatalogQuery] = useState("");
+  const [catalogProvider, setCatalogProvider] = useState<"all"|"opencode"|"openrouter"|"nvidia">("all");
+
+  const loadCatalog = async () => {
+    setCatalogBusy(true);
+    try {
+      const r = await adminApi.modelCatalog();
+      setCatalog(r.models || []);
+      if (r.errors?.length) toast(`Catalog loaded with warnings: ${r.errors.join("; ")}`, "info");
+    } catch (e) { handleFail(e); } finally { setCatalogBusy(false); }
+  };
 
   const savePlans = async () => {
     setSaving("plans");
@@ -697,6 +712,13 @@ function ControlPanel(props: {
 
   const updatePlan = (i: number, patch: Partial<PlanRecord>) => setPlans(plans.map((p, idx) => idx === i ? { ...p, ...patch } : p));
   const updateModel = (i: number, patch: Partial<ModelRecord>) => setModels(models.map((m, idx) => idx === i ? { ...m, ...patch } : m));
+  const addModelById = (id: string, label?: string, provider?: any) => {
+    if (!id) return;
+    if (models.some(m => m.id === id)) { toast("Model already added", "info"); return; }
+    const p = provider || (id.startsWith("nvidia/") ? "nvidia" : id.startsWith("openrouter/") ? "openrouter" : id.startsWith("opencode/") ? "opencode" : "other");
+    setModels([...models, { id, label: label || id, provider: p, enabled: false, requiresApiKey: p === "nvidia", apiKeyEnv: p === "nvidia" ? "NVIDIA_API_KEY" : "", apiKey: "" } as any]);
+  };
+  const filteredCatalog = catalog.filter(m => (catalogProvider === "all" || m.provider === catalogProvider) && (!catalogQuery || (m.id+" "+m.label).toLowerCase().includes(catalogQuery.toLowerCase()))).slice(0, 200);
 
   return (
     <div className="space-y-5">
@@ -768,7 +790,7 @@ function ControlPanel(props: {
         <div className="flex items-center justify-between gap-3">
           <div>
             <h2 className="text-[15px] font-semibold tracking-tight text-fg">Models & fallback (desktop runtime)</h2>
-            <p className="mt-0.5 text-xs text-faint">Control which models appear and the fallback order. Desktop must fetch <code>/v1/app-config</code> to apply without rebuild.</p>
+            <p className="mt-0.5 text-xs text-faint">Choose which models appear in iCode and the fallback order. Desktop fetches <code>/v1/app-config</code> (no rebuild) after this desktop update.</p>
           </div>
           <div className="flex gap-2">
             <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>void reload()}>Reload</button>
@@ -776,30 +798,124 @@ function ControlPanel(props: {
           </div>
         </div>
         {!modelPolicy ? <div className="mt-4"><Spinner label="Loading model config..." /></div> : (
-          <div className="mt-4 space-y-4">
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <Field label="Default model"><select className={SELECT_CLS} value={modelPolicy.defaultModel} onChange={e=>setModelPolicy({...modelPolicy, defaultModel:e.target.value})}>{models.map(m=><option key={m.id} value={m.id}>{m.label} ({m.id})</option>)}</select></Field>
-              <Field label="Fallback order (comma-separated model IDs)"><input className={INPUT_CLS} value={modelPolicy.fallbackOrder.join(",")} onChange={e=>setModelPolicy({...modelPolicy, fallbackOrder:e.target.value.split(",").map(s=>s.trim()).filter(Boolean)})} /></Field>
-              <Field label="Displayed models (comma-separated model IDs)"><input className={INPUT_CLS} value={modelPolicy.displayModels.join(",")} onChange={e=>setModelPolicy({...modelPolicy, displayModels:e.target.value.split(",").map(s=>s.trim()).filter(Boolean)})} /></Field>
+          <div className="mt-4 space-y-5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+              <Field label="Default model (1st)">
+                <select className={SELECT_CLS} value={modelPolicy.defaultModel} onChange={e=>{
+                  const v=e.target.value;
+                  const fo=[v, ...modelPolicy.fallbackOrder.filter(x=>x!==v)];
+                  setModelPolicy({...modelPolicy, defaultModel:v, fallbackOrder:fo});
+                }}>
+                  {models.map(m=><option key={m.id} value={m.id}>{m.label} ({m.id})</option>)}
+                </select>
+              </Field>
+              <Field label="2nd model (fallback)">
+                <select className={SELECT_CLS} value={modelPolicy.fallbackOrder[1] || ""} onChange={e=>{
+                  const v=e.target.value; const fo=[modelPolicy.fallbackOrder[0]||modelPolicy.defaultModel]; if(v) fo.push(v); for(const id of modelPolicy.fallbackOrder.slice(2)) if(id && id!==v && !fo.includes(id)) fo.push(id); setModelPolicy({...modelPolicy, fallbackOrder:fo});
+                }}>
+                  <option value="">(none)</option>
+                  {models.filter(m=>m.id!==modelPolicy.defaultModel).map(m=><option key={m.id} value={m.id}>{m.label} ({m.id})</option>)}
+                </select>
+              </Field>
+              <Field label="Last model (final fallback)">
+                <select className={SELECT_CLS} value={modelPolicy.fallbackOrder[2] || ""} onChange={e=>{
+                  const v=e.target.value; const first=modelPolicy.fallbackOrder[0]||modelPolicy.defaultModel; const second=modelPolicy.fallbackOrder[1]; const fo=[first]; if(second && second!==v) fo.push(second); if(v) fo.push(v); for(const id of modelPolicy.fallbackOrder.slice(3)) if(id && !fo.includes(id)) fo.push(id); setModelPolicy({...modelPolicy, fallbackOrder:fo});
+                }}>
+                  <option value="">(none)</option>
+                  {models.filter(m=>m.id!==modelPolicy.defaultModel && m.id!==modelPolicy.fallbackOrder[1]).map(m=><option key={m.id} value={m.id}>{m.label} ({m.id})</option>)}
+                </select>
+              </Field>
+              <div className="flex items-end pb-2">
+                <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={modelPolicy.autoSwitchOnLimit !== false} onChange={e=>setModelPolicy({...modelPolicy, autoSwitchOnLimit:e.target.checked})} /> Auto-switch on rate/usage limit</label>
+              </div>
             </div>
-            <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={modelPolicy.autoSwitchOnLimit !== false} onChange={e=>setModelPolicy({...modelPolicy, autoSwitchOnLimit:e.target.checked})} /> Auto-switch on rate/usage limit</label>
-            <div className="space-y-2">
-              {models.map((m, i) => (
-                <div key={m.id || i} className="grid grid-cols-1 gap-2 rounded-xl border border-edge bg-white/[0.02] p-3 sm:grid-cols-6">
-                  <Field label="Model ID"><input className={INPUT_CLS} value={m.id} onChange={e=>updateModel(i,{id:e.target.value})} /></Field>
-                  <Field label="Label"><input className={INPUT_CLS} value={m.label} onChange={e=>updateModel(i,{label:e.target.value})} /></Field>
-                  <Field label="Provider"><select className={SELECT_CLS} value={m.provider} onChange={e=>updateModel(i,{provider:e.target.value as any})}><option value="opencode">opencode</option><option value="nvidia">nvidia</option><option value="openrouter">openrouter</option><option value="other">other</option></select></Field>
-                  <Field label="API key env name"><input className={INPUT_CLS} value={m.apiKeyEnv || ""} onChange={e=>updateModel(i,{apiKeyEnv:e.target.value})} placeholder="NVIDIA_API_KEY" /></Field>
-                  <Field label={`Provider key (${typeof m.apiKey === "object" && m.apiKey?.configured ? m.apiKey.preview : "not set"})`}><input className={INPUT_CLS} value={typeof m.apiKey === "string" ? m.apiKey : ""} onChange={e=>updateModel(i,{apiKey:e.target.value})} placeholder="Leave blank to keep current" /></Field>
-                  <div className="flex items-end gap-3">
-                    <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={m.enabled !== false} onChange={e=>updateModel(i,{enabled:e.target.checked})} /> Enabled</label>
-                    <label className="flex items-center gap-2 text-xs text-dim"><input type="checkbox" checked={!!m.requiresApiKey} onChange={e=>updateModel(i,{requiresApiKey:e.target.checked})} /> Needs key</label>
-                  </div>
+
+            <div className="rounded-xl border border-edge bg-white/[0.02] p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h3 className="text-sm font-semibold text-fg">Model catalog (OpenCode / OpenRouter / NVIDIA)</h3>
+                  <p className="mt-0.5 text-xs text-faint">Load real models, then add them. Use “Displayed in iCode” to control what users see. Remove unused models.</p>
                 </div>
-              ))}
-              <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>setModels([...models,{id:"provider/model-id",label:"New model",provider:"other",enabled:true,requiresApiKey:false,apiKey:""} as any])}>Add model</button>
+                <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>void loadCatalog()} disabled={catalogBusy}>{catalogBusy?"Loading...":"Load models catalog"}</button>
+              </div>
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <input className={INPUT_CLS} placeholder="Search model id or name..." value={catalogQuery} onChange={e=>setCatalogQuery(e.target.value)} />
+                <select className={SELECT_CLS} value={catalogProvider} onChange={e=>setCatalogProvider(e.target.value as any)}>
+                  <option value="all">All providers</option>
+                  <option value="opencode">OpenCode</option>
+                  <option value="openrouter">OpenRouter</option>
+                  <option value="nvidia">NVIDIA</option>
+                </select>
+                <div className="text-xs text-faint self-center">{catalog.length ? `${filteredCatalog.length} shown / ${catalog.length} loaded` : "Catalog not loaded yet"}</div>
+              </div>
+              <div className="mt-3 max-h-56 overflow-auto rounded-lg border border-edge/70">
+                {filteredCatalog.length === 0 ? <div className="p-3 text-xs text-faint">No models loaded/found. Click “Load models catalog”.</div> : (
+                  <table className="w-full border-collapse text-xs">
+                    <tbody>
+                      {filteredCatalog.map((m) => {
+                        const added = models.some(x=>x.id===m.id);
+                        return (
+                          <tr key={m.id} className="border-b border-edge/50">
+                            <td className="px-3 py-2 text-fg">{m.label}</td>
+                            <td className="px-3 py-2 font-mono text-faint">{m.id}</td>
+                            <td className="px-3 py-2 text-dim">{m.provider}</td>
+                            <td className="px-3 py-2 text-right">
+                              <button type="button" className={cn(BTN_SECONDARY, "px-2 py-1 text-[11px]")} disabled={added} onClick={()=>addModelById(m.id,m.label,m.provider as any)}>{added?"Added":"Add"}</button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                )}
+              </div>
             </div>
-            <p className="text-[11px] text-faint">Note: model API keys saved here are stored server-side. For NVIDIA, the desktop currently expects a local/env key per existing policy; exposing provider keys to desktop clients is a security decision—use only if you intentionally want server-distributed keys.</p>
+
+            <div className="space-y-2">
+              {models.map((m, i) => {
+                const inDisplay = modelPolicy.displayModels.includes(m.id);
+                const inFallback = modelPolicy.fallbackOrder.includes(m.id);
+                return (
+                  <div key={m.id || i} className="grid grid-cols-1 gap-2 rounded-xl border border-edge bg-white/[0.02] p-3 xl:grid-cols-7">
+                    <Field label="Model ID"><input className={INPUT_CLS} value={m.id} onChange={e=>{
+                      const nextId=e.target.value;
+                      const oldId=m.id;
+                      updateModel(i,{id:nextId});
+                      if (oldId && oldId!==nextId) setModelPolicy({
+                        ...modelPolicy,
+                        defaultModel: modelPolicy.defaultModel===oldId ? nextId : modelPolicy.defaultModel,
+                        fallbackOrder: modelPolicy.fallbackOrder.map(x=>x===oldId?nextId:x),
+                        displayModels: modelPolicy.displayModels.map(x=>x===oldId?nextId:x),
+                      });
+                    }} /></Field>
+                    <Field label="Label"><input className={INPUT_CLS} value={m.label} onChange={e=>updateModel(i,{label:e.target.value})} /></Field>
+                    <Field label="Provider"><select className={SELECT_CLS} value={m.provider} onChange={e=>updateModel(i,{provider:e.target.value as any})}><option value="opencode">opencode</option><option value="nvidia">nvidia</option><option value="openrouter">openrouter</option><option value="other">other</option></select></Field>
+                    <Field label="API key env name"><input className={INPUT_CLS} value={m.apiKeyEnv || ""} onChange={e=>updateModel(i,{apiKeyEnv:e.target.value})} placeholder="NVIDIA_API_KEY" /></Field>
+                    <Field label={`Provider key (${typeof m.apiKey === "object" && m.apiKey?.configured ? m.apiKey.preview : "not set"})`}><input className={INPUT_CLS} value={typeof m.apiKey === "string" ? m.apiKey : ""} onChange={e=>updateModel(i,{apiKey:e.target.value})} placeholder="Leave blank to keep current" /></Field>
+                    <div className="flex flex-col justify-end gap-2 text-xs text-dim">
+                      <label className="flex items-center gap-2"><input type="checkbox" checked={m.enabled !== false} onChange={e=>updateModel(i,{enabled:e.target.checked})} /> Enabled</label>
+                      <label className="flex items-center gap-2"><input type="checkbox" checked={!!inDisplay} onChange={e=>{
+                        const next = e.target.checked ? Array.from(new Set([...modelPolicy.displayModels, m.id])) : modelPolicy.displayModels.filter(x=>x!==m.id);
+                        setModelPolicy({...modelPolicy, displayModels: next});
+                      }} /> Displayed in iCode</label>
+                      <label className="flex items-center gap-2"><input type="checkbox" checked={!!m.requiresApiKey} onChange={e=>updateModel(i,{requiresApiKey:e.target.checked})} /> Needs key</label>
+                    </div>
+                    <div className="flex items-end justify-between gap-2">
+                      <div className="text-[11px] text-faint">{inFallback ? "In fallback order" : "Not in fallback"}</div>
+                      <button type="button" className={cn(BTN_SECONDARY, "px-2 py-1 text-[11px] text-red-300")} onClick={()=>{
+                        const nextModels=models.filter((_,idx)=>idx!==i);
+                        const nextPolicy={...modelPolicy, fallbackOrder:modelPolicy.fallbackOrder.filter(x=>x!==m.id), displayModels:modelPolicy.displayModels.filter(x=>x!==m.id)};
+                        if (nextPolicy.defaultModel===m.id) nextPolicy.defaultModel = nextModels[0]?.id || "";
+                        if (!nextPolicy.fallbackOrder.length && nextPolicy.defaultModel) nextPolicy.fallbackOrder=[nextPolicy.defaultModel];
+                        setModels(nextModels); setModelPolicy(nextPolicy);
+                      }}>Remove</button>
+                    </div>
+                  </div>
+                );
+              })}
+              <button type="button" className={cn(BTN_SECONDARY, BTN_SM)} onClick={()=>setModels([...models,{id:"provider/model-id",label:"New model",provider:"other",enabled:true,requiresApiKey:false,apiKey:""} as any])}>Add custom model</button>
+            </div>
+            <p className="text-[11px] text-faint">Fallback is selected by dropdowns (1st/default, 2nd, last). You can still fine-tune by adding/removing models and using “Displayed in iCode”. Model API keys are stored server-side (masked). NVIDIA runtime key should remain in env/local key file unless you intentionally choose server-distributed keys.</p>
           </div>
         )}
       </div>
