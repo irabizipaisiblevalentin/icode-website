@@ -1,4 +1,4 @@
-export const SITE_URL = "https://icodeai.vercel.app"
+export const SITE_URL = "https://icodeai.us.ci"
 
 export type RobotsDirective = "index, follow" | "noindex, follow" | "noindex, nofollow"
 
