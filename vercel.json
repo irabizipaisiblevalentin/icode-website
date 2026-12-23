@@ -1,9 +1,23 @@
+
 {
   "framework": "vite",
   "buildCommand": "bun run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "icodeai.vercel.app"
+        }
+      ],
+      "destination": "https://icodeai.us.ci/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/installation", "destination": "/installation/index.html" },
     { "source": "/documentation", "destination": "/documentation/index.html" },
