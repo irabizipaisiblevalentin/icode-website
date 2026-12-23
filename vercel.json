@@ -11,11 +11,12 @@
       "has": [
         {
           "type": "host",
-          "value": "icodeai.vercel.app"
+          "value": "icodeai\\.vercel\\.app"
         }
       ],
       "destination": "https://icodeai.us.ci/:path*",
-      "permanent": true
+      "statusCode": 301,
+      "preserveQueryParams": true
     }
   ],
   "rewrites": [
